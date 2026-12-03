@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vir Thakkar · Engineer, brand and media</title>
+<meta name="description" content="Vir Thakkar studies General Engineering at Santa Clara University. Five internships across hardware, music, radio and publishing, and open to Summer 2027 internships.">
+<meta name="theme-color" content="#F4F1EA">
+<meta property="og:title" content="Vir Thakkar">
+<meta property="og:description" content="Engineer, brand and media. General Engineering at Santa Clara University, open to Summer 2027 internships.">
+<meta property="og:image" content="assets/img/og.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img2/headshot-cut.webp" as="image">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+
+<!--NAV-->
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" aria-labelledby="hero-name">
+  <div class="hero__mark" data-lens aria-hidden="true">
+    <svg class="mark" viewBox="0 0 300.674 110" role="presentation">
+      <defs>
+        <g id="vir-mark">
+<!--MARK-->
+        </g>
+        <radialGradient id="lens-grad">
+          <stop offset="0" stop-color="#fff"/>
+          <stop offset=".55" stop-color="#fff" stop-opacity=".85"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+        <mask id="lens" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="150">
+          <rect x="-20" y="-20" width="340" height="150" fill="#000"/>
+          <circle class="lens-dot" cx="150" cy="55" r="34" fill="url(#lens-grad)"/>
+          <rect class="lens-flood" x="-20" y="-20" width="340" height="150" fill="#fff" opacity="0"/>
+        </mask>
+        <filter id="glow" x="-20%" y="-40%" width="140%" height="180%">
+          <feGaussianBlur stdDeviation="2.2" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <use href="#vir-mark" class="mark__cut"/>
+      <g mask="url(#lens)"><use href="#vir-mark" class="mark__lit" filter="url(#glow)"/></g>
+    </svg>
+  </div>
+
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <p class="hero__kicker"><span class="dot dot--live" aria-hidden="true"></span>Open to Summer 2027 internships</p>
+      <h1 id="hero-name" class="hero__name"><span>Vir</span> <span>Thakkar</span></h1>
+      <p class="hero__head">Engineer<i>.</i> Brand<i>.</i> Media<i>.</i></p>
+      <p class="hero__line">I’m a General Engineering student at Santa Clara with five internships behind me in hardware, music, radio and publishing. This summer I was in charge of the battery for a new product category at ideaForge in Mumbai, and this fall I’m building an edge-AI camera with a team of five.</p>
+      <div class="hero__actions">
+        <a class="btn btn--solid" href="assets/Vir_Thakkar_Resume.pdf" data-magnetic data-cursor="PDF">Résumé</a>
+        <a class="btn" href="mailto:vthakkar@scu.edu" data-magnetic>Email me</a>
+        <a class="btn btn--ghost" href="#work" data-magnetic>See the work</a>
+      </div>
+      <dl class="hero__facts">
+        <div><dt>Studying</dt><dd>B.S. General Engineering, Santa Clara University</dd></div>
+        <div><dt>Graduating</dt><dd>June 2028</dd></div>
+        <div class="clocks"><dt>Local time</dt><dd><span data-clock="America/Los_Angeles">--:--</span> Santa Clara <i aria-hidden="true">·</i> <span data-clock="Asia/Kolkata">--:--</span> Mumbai</dd></div>
+      </dl>
+    </div>
+    <figure class="hero__photo">
+      <img src="assets/img2/headshot-cut.webp" alt="Vir Thakkar in a navy suit and glasses, smiling" width="732" height="1100" fetchpriority="high">
+    </figure>
+  </div>
+</section>
+
+<!-- ============ LOGOS ============ -->
+<section class="logos" aria-labelledby="logos-title">
+  <h2 id="logos-title" class="logos__title">Where I’ve worked</h2>
+  <ul class="logos__row" data-reveal>
+<!--LOGOS-->
+  </ul>
+</section>
+
+<!-- ============ PROOF ============ -->
+<section class="proof" aria-label="In numbers">
+  <ul class="proof__row">
+    <li data-reveal><b>8×</b><span>more inbound brand inquiries after I rebuilt HIT 95 FM’s website around my audience research</span></li>
+    <li data-reveal><b>720<i>→</i>4</b><span>Netlify builds a month on the KSCU Sports Hub, after I moved its hourly data refresh to a separate branch</span></li>
+    <li data-reveal><b>3.2×</b><span>the on-device compute for ePoGuard at the same price, from switching our camera board to one with a 3.2 TOPS NPU</span></li>
+  </ul>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="work" id="work" aria-labelledby="work-title">
+  <header class="section-head">
+    <h2 id="work-title" class="display">Selected work</h2>
+    <p class="section-head__note">One project for each word in the headline, and each one opens into a full write-up with the tools I used and the decisions behind it. <a class="link-arrow" href="work/index.html">All work</a></p>
+  </header>
+
+  <!-- Engineer: ideaForge -->
+  <article class="scene scene--dark scene--idea" data-scene>
+    <div class="idea__head">
+      <p class="chapter chapter--dark"><span>01</span>Engineer</p>
+      <h3 class="scene__title">A quick-swap battery interface, at ideaForge</h3>
+      <p class="meta-line meta-line--dark">Engineering Design Intern · Mumbai · Jul–Aug 2026</p>
+      <p class="scene__lede">I was in charge of the battery for a new product category, a pack that swaps by hand in one axial push and makes its high-current blind-mate connection in the same motion as it latches. I took it from the first sketch in Fusion 360 through to the design review.</p>
+      <a class="link-arrow link-arrow--light" href="experience/ideaforge.html" data-cursor="Explore">The full case study</a>
+    </div>
+<!--IDEA-VIEWER-->
+    <div class="spec" data-spec>
+      <p class="spec__caption">Connector trade study. Every high-current blind-mate candidate was scored on</p>
+      <ol class="spec__rows">
+        <li><span class="spec__k">Contact resistance</span><span class="spec__v">heat and voltage drop under load</span></li>
+        <li><span class="spec__k">Mating force</span><span class="spec__v">what a hand can push in the field</span></li>
+        <li><span class="spec__k">Stack height</span><span class="spec__v">the room left inside the airframe</span></li>
+        <li><span class="spec__k">Cycle life</span><span class="spec__v">how many swaps before it wears</span></li>
+      </ol>
+      <p class="spec__note">The connector family we started with was rated well below the current target, so I widened the shortlist to industrial power blades and hyperboloid-socket contacts. The interface is built around guide-before-contact alignment, a floating frame-side connector and staggered contacts that mate ground first, and the design review compared three retention concepts on vibration, shock and one-handed release.</p>
+    </div>
+  </article>
+
+  <!-- Brand: HIT 95 FM -->
+  <article class="scene scene--brand" data-scene>
+    <div class="scene__copy">
+      <p class="chapter"><span>02</span>Brand</p>
+      <h3 class="scene__title">A rebrand case and a new website, at HIT 95 FM</h3>
+      <p class="meta-line">Product &amp; Audience Research Intern · New Delhi · 2023–24</p>
+      <p class="scene__lede">I segmented Gen Z listeners by income, education and geography to work out how they see radio next to streaming, and that research became both the station’s case for a rebrand and the requirements for its new website.</p>
+      <p class="body">I owned the redesign from requirements to launch, building a mobile-first site on AWS and Netlify with Tina CMS so staff could edit it themselves. The contact and brand-inquiry flows I added brought in more than 20 inquiries in the first year.</p>
+      <div class="scene__links"><a class="link-arrow" href="experience/hit-95.html" data-cursor="Read">The full case study</a></div>
+    </div>
+    <div class="brandviz">
+      <figure class="donut" style="--p:66" data-reveal><div class="donut__ring" aria-hidden="true"><b>66%</b></div><figcaption>of sessions came from phones, which is why I designed it mobile-first</figcaption></figure>
+      <ul class="facts">
+        <li><b>8×</b><span>more brand inquiries than before</span></li>
+        <li><b>~870</b><span>unique visitors in year one</span></li>
+        <li><b>1,500+</b><span>page views in year one</span></li>
+      </ul>
+      <a class="also" href="experience/conde-nast.html" data-cursor="Open"><img src="assets/img2/conde-wall-1-sm.jpg" alt="" loading="lazy"><span><small>More brand work</small><b>Condé Nast India</b><span>Competitive and content-performance research for brand pitches across GQ, Vogue and AD</span></span></a>
+    </div>
+  </article>
+
+  <!-- Media: Sports Hub -->
+  <article class="scene scene--hub" data-scene>
+    <div class="scene__copy">
+      <p class="chapter"><span>03</span>Media</p>
+      <h3 class="scene__title">KSCU Sports Hub</h3>
+      <p class="meta-line"><span class="dot dot--live" aria-hidden="true"></span>Live at kscu.org/sports · Web Director, KSCU 103.3 FM</p>
+      <p class="scene__lede">A live sports platform for Santa Clara’s student radio station, with a page for every Broncos team and game, and scores polled from ESPN’s public API every ten seconds while a game is on.</p>
+      <p class="body">Python scrapers run on an hourly GitHub Actions cron and commit fresh JSON to a separate data branch that the Hugo site reads at runtime, so data changes never trigger a Netlify build. A weekly health check, a keepalive and a season rollover job keep it running without me.</p>
+      <ul class="facts">
+        <li><b>720→4</b><span>Netlify builds a month</span></li>
+        <li><b>10&thinsp;s</b><span>live score polling</span></li>
+        <li><b>Hourly</b><span>scrape and commit</span></li>
+      </ul>
+      <div class="scene__links">
+        <a class="link-arrow" href="work/sports-hub.html" data-cursor="Read">How it works</a>
+        <a class="link-arrow link-arrow--out" href="https://kscu.org/sports/" target="_blank" rel="noopener" data-cursor="Open">Open the hub</a>
+      </div>
+    </div>
+    <figure class="device" data-zoom>
+      <div class="device__bar" aria-hidden="true"><i></i><i></i><i></i><span>kscu.org/sports</span></div>
+      <img src="assets/img/kscu-sports.jpg" alt="The KSCU Sports page, with a grid of sports, a broadcast status bar and a final score card for men’s basketball" width="1600" height="1000" loading="lazy">
+    </figure>
+  </article>
+
+  <!-- Also building -->
+  <div class="alsobuild">
+    <p class="alsobuild__h">Also building</p>
+    <div class="alsobuild__grid">
+      <a class="wcard wcard--wide" href="work/epoguard.html" data-cursor="View" data-reveal><div class="wcard__img"><img src="assets/img/epo-house-sm.jpg" alt="Inside a poultry house in Kenya" loading="lazy"></div><span class="wcard__tag">Team of five · with ePoultry · Fall 2026</span><h2>ePoGuard</h2><p>An edge-AI security camera for poultry farms in Kenya. I chose our MaixCAM 2 board, wrote the MaixPy script that runs a YOLO11n detector on its NPU, and built the camera side of the alert pipeline to ePoultry’s API.</p></a>
+      <a class="wcard wcard--wide" href="work/bakeneko65.html" data-cursor="View" data-reveal><div class="wcard__img"><img src="assets/img2/kb-step-41-sm.jpg" alt="The finished keyboard in its white printed case" loading="lazy"></div><span class="wcard__tag">Solo build · November 2026</span><h2>Bakeneko65</h2><p>A 65% mechanical keyboard with a printed case, a laser-engraved birch backplate carrying a street map of Mumbai, and every switch soldered by hand. The case study has the 3D models and a keyboard you can type on.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="exp" id="experience" aria-labelledby="exp-title">
+  <header class="section-head">
+    <h2 id="exp-title" class="display">Experience</h2>
+    <p class="section-head__note">Two roles on campus and five internships in Mumbai and New Delhi. Each one has its own page. <a class="link-arrow" href="experience/index.html">All experience</a></p>
+  </header>
+<!--EXP-LIST-->
+</section>
+
+<!-- ============ MUSIC ============ -->
+<section class="music" id="music" aria-labelledby="music-title">
+  <div class="music__marquee" aria-hidden="true"><div><span>On air</span><span>On air</span><span>On air</span><span>On air</span><span>On air</span><span>On air</span></div></div>
+  <div class="music__grid">
+    <div class="music__photos">
+      <figure class="music__photo"><img src="assets/img2/baby-drums-4.jpg" alt="Vir as a young child at a drum kit" loading="lazy"></figure>
+      <figure class="music__photo music__photo--b"><img src="assets/img2/drums-blue-sm.jpg" alt="Vir drumming under blue stage light" loading="lazy"></figure>
+    </div>
+    <div class="music__copy">
+      <h2 id="music-title" class="display">The other half</h2>
+      <p class="music__lede">I’ve played drums for more than thirteen years. Music is how I ended up running a radio station’s website and researching licensing at a record label.</p>
+      <ul class="creds">
+        <li><b>Grade 8 Drum Kit, Distinction</b><span>Trinity College London</span></li>
+        <li><b>Junior Symphony Orchestra of India</b><span>Performed at the Royal Opera House and NCPA, Mumbai</span></li>
+        <li><b>DJ and producer</b><span>Pioneer FLX4 and Ableton Live, and the pep band at Broncos games</span></li>
+      </ul>
+      <a class="btn" href="about.html#music" data-magnetic>More on music</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title" class="contact__title">Looking for Summer 2027</h2>
+  <p class="contact__lede">Hardware, product, music tech and gaming roles anywhere in the US, from mid June through September.</p>
+  <button class="contact__email" type="button" data-copy="vthakkar@scu.edu" data-cursor="Copy"><span>vthakkar@scu.edu</span></button>
+  <p class="contact__status" role="status" aria-live="polite"></p>
+  <ul class="contact__links">
+    <li><a href="mailto:vthakkar@scu.edu" class="link-arrow">Email</a></li>
+    <li><a href="https://www.linkedin.com/in/virthakkar" target="_blank" rel="noopener" class="link-arrow link-arrow--out">LinkedIn</a></li>
+    <li><a href="assets/Vir_Thakkar_Resume.pdf" class="link-arrow">Résumé PDF</a></li>
+  </ul>
+</section>
+
+</main>
+<!--FOOTER-->
+
+<div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+<script src="main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "script",
+  "author": "Vir Thakkar",
+  "description": {"": "Exports every design in chosen projects to STEP, STL, a viewport render, version thumbnails and a timeline log, for the portfolio site."},
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

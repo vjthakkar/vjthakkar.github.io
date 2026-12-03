@@ -1,0 +1,5 @@
+.DS_Store
+/assets/
+/.scratch/
+node_modules/
+site/_render/
