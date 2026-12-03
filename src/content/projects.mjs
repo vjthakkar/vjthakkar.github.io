@@ -45,7 +45,7 @@ export const projects = [
     ],
   },
   {
-    slug: 'bakeneko65', area: ['hardware'], title: 'Bakeneko65',
+    slug: 'bakeneko65', area: ['hardware'], title: 'Bombayneko65',
     card: { src: 'img2/kb-step-41.jpg', alt: 'The finished keyboard in its white printed case', line: 'A printed case, a birch map of Mumbai and every switch soldered by hand' },
     lede: 'A 65% mechanical keyboard I built over two weeks. The case is printed, the backplate is birch engraved with a street map of Mumbai, and I soldered every switch myself.',
     summary: [['My role', 'Solo build, from choosing the case file to the last solder joint'], ['Tools', 'Fusion 360, CorelDRAW, Prusa XL, Epilog Zing laser, soldering iron'], ['When', 'November 2026, two weeks'], ['Result', 'A working keyboard, checked key by key, with Mumbai engraved on the back']],

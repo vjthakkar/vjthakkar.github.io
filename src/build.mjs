@@ -35,7 +35,7 @@ const featured = [
   ['experience/hit-95.html', 'Rebrand and website, HIT 95 FM', 'Brand · research to launch'],
   ['work/sports-hub.html', 'KSCU Sports Hub', 'Media · live data platform'],
   ['work/epoguard.html', 'ePoGuard', 'Edge-AI camera · team of five'],
-  ['work/bakeneko65.html', 'Bakeneko65', 'Keyboard build'],
+  ['work/bakeneko65.html', 'Bombayneko65', 'Keyboard build'],
 ];
 // Class Documentation: Maker Lab Projects (ENGR 2) by week, then the ePoGuard Design Log (ENGR 110).
 const wkLink = (root, ef, [s, l, , wk]) => `<a href="${efHref(root, ef, s)}">${wk ? `<span class="wk">${esc(wk)}</span>` : ''}${esc(l)}</a>`;

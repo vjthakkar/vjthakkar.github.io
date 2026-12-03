@@ -139,7 +139,7 @@ export const engr2 = {
       ],
     },
     {
-      slug: 'final', week: 'Weeks 8–10', title: 'Bakeneko65 build log', menuLabel: 'Final keyboard',
+      slug: 'final', week: 'Weeks 8–10', title: 'Bombayneko65 build log', menuLabel: 'Final keyboard',
       card: { src: 'img2/kb-step-41.jpg', alt: 'The finished keyboard in its white printed case', line: 'The final project, a keyboard built step by step' },
       lede: 'The final project. A 65% mechanical keyboard with a printed case, a birch backplate engraved with Mumbai and every switch soldered by hand, documented one photo at a time.',
       meta: [['Week', '8–10'], ['Where', 'The Maker Lab, and my desk'], ['When', 'November 2026'], ['Base design', 'Open-source Bakeneko65']],

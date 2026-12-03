@@ -47,7 +47,7 @@
 @media (min-width: 1000px) { .kb-stack__head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; } }
 .kb-stack__grid { display: grid; gap: 18px; }
 @media (min-width: 1000px) { .kb-stack__grid { grid-template-columns: minmax(0, 1fr) 380px; align-items: stretch; } }
-.kb-3d { position: relative; height: clamp(420px, 66vh, 720px); border-radius: 22px; background: radial-gradient(70% 60% at 50% 55%, rgba(255, 138, 87, .07), transparent 70%), rgba(244, 241, 234, .025); border: 1px solid var(--night-line); overflow: hidden; outline: none; }
+.kb-3d { position: relative; height: clamp(420px, 66vh, 720px); border-radius: 22px; background: rgba(244, 241, 234, .025); border: 1px solid var(--night-line); overflow: hidden; outline: none; }
 .kb-3d canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; opacity: 0; transition: opacity 1.4s var(--ease-out); cursor: grab; touch-action: pan-y; }
 .kb-3d.is-ready canvas { opacity: 1; }
 .kb-3d:active canvas { cursor: grabbing; }
@@ -55,7 +55,7 @@
 .kb-3d.is-ready .kb-3d__load { opacity: 0; pointer-events: none; }
 .kb-3d__bar { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; z-index: 3; pointer-events: none; }
 .kb-3d__bar > * { pointer-events: auto; }
-.kb-3d__hint { font-family: var(--mono); font-size: .72rem; color: var(--night-ink-2); background: rgba(10, 22, 38, .55); backdrop-filter: blur(8px); padding: 8px 12px; border-radius: 99px; }
+.kb-3d__hint { font-family: var(--mono); font-size: .72rem; color: var(--night-ink-2); background: rgba(10, 22, 38, .82); padding: 8px 12px; border-radius: 99px; }
 .kb-tags { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .kb-tag { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: .7rem; color: var(--night-ink); white-space: nowrap; opacity: 0; transition: opacity .5s var(--ease-out); will-change: transform; }
 .kb-tag::before { content: ""; width: 34px; height: 1px; background: linear-gradient(90deg, transparent, rgba(244, 241, 234, .55)); order: 2; }
@@ -109,8 +109,9 @@
 .kb-fam b { font-weight: 800; font-stretch: 110%; }
 .kb-fam p { font-size: .86rem; color: var(--ink-2); margin-top: 4px; }
 .kb-force { display: grid; gap: 16px; }
-@media (min-width: 760px) { .kb-force { grid-template-columns: 190px minmax(0, 1fr); } }
-.kb-sw { position: relative; min-height: 260px; }
+@media (min-width: 760px) { .kb-force { grid-template-columns: 230px minmax(0, 1fr); } }
+.kb-sw { position: relative; min-height: 380px; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 14px; }
+.kb-sw:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 .kb-sw svg, .kb-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .kb-chart { position: relative; min-height: 340px; touch-action: pan-y; cursor: ew-resize; }
 .kb-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
@@ -180,7 +181,7 @@
 .kb-time div { padding: 12px 12px 0 0; }
 .kb-time b { display: block; font-weight: 900; font-stretch: 120%; font-size: 1.6rem; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
 .kb-time span { font-family: var(--mono); font-size: .7rem; color: var(--ink-3); }
-.kb-aside { margin-top: 18px; border-left: 2px solid var(--blue); padding: 2px 0 2px 16px; color: var(--ink); font-size: .98rem; max-width: 60ch; }
+.kb-aside { margin-top: 18px; padding: 0; color: var(--ink); font-size: .98rem; max-width: 60ch; }
 .kb-aside small { display: block; font-family: var(--mono); font-size: .7rem; color: var(--accent-ink); margin-bottom: 4px; }
 .kb-log .steps { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
 .kb-log .step--wide { grid-column: span 2; }
@@ -235,3 +236,40 @@
   .kb-gantt .t i, .kb-hb i { transform: none !important; transition: none; }
   .kb-panel > *, .kb-tag, .kb-cap { transition: none; }
 }
+
+/* no zoom-on-hover for the build photos; the cursor already says they open */
+.kb-log .step__img:hover img { transform: none; }
+
+/* the backs I was copying: one big photo, the rest at different sizes */
+.kb-insp { display: grid; gap: 14px; margin-top: clamp(56px, 8vw, 112px); }
+.kb-insp figure { margin: 0; display: grid; gap: 8px; align-content: start; }
+.kb-insp img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r); display: block; }
+.kb-insp figcaption { font-size: .86rem; color: var(--night-ink-2); max-width: 46ch; }
+.kb-insp figcaption b { color: var(--night-ink); font-weight: 700; }
+.kb-insp__head .kb-p { margin-top: 12px; max-width: 64ch; }
+@media (min-width: 900px) {
+  .kb-insp { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px 18px; }
+  .kb-insp__head { grid-column: 1 / 8; }
+  .kb-insp__a { grid-column: 1 / 8; grid-row: 2 / 4; grid-template-rows: minmax(0, 1fr) auto; }
+  .kb-insp__a img { height: 100%; min-height: 420px; }
+  .kb-insp__b { grid-column: 8 / 13; grid-row: 2; }
+  .kb-insp__b img, .kb-insp__c img { aspect-ratio: 3 / 2; height: auto; }
+  .kb-insp__c { grid-column: 8 / 13; grid-row: 3; }
+  .kb-insp__d { grid-column: 1 / 6; margin-top: clamp(16px, 3vw, 40px); }
+  .kb-insp__d img { aspect-ratio: 4 / 3; height: auto; }
+  .kb-insp__e { grid-column: 6 / 13; margin-top: clamp(16px, 3vw, 40px); }
+  .kb-insp__e img { aspect-ratio: 16 / 9; height: auto; object-position: center 40%; }
+}
+
+/* Malabar Hill photos under the "why" */
+.kb-green { display: grid; gap: 14px; margin-top: clamp(40px, 6vw, 80px); }
+.kb-green figure { margin: 0; display: grid; gap: 8px; }
+.kb-green img { width: 100%; display: block; border-radius: var(--r); object-fit: cover; }
+.kb-green figcaption { font-size: .84rem; color: var(--ink-3); }
+@media (min-width: 900px) {
+  .kb-green { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 18px; align-items: end; }
+  .kb-green__a img { aspect-ratio: 16 / 10; }
+  .kb-green__b { margin-bottom: clamp(40px, 6vw, 96px); }
+  .kb-green__b img { aspect-ratio: 4 / 5; }
+}
+.kb .cs-title { font-size: min(8.4vw, 7.6rem); }
