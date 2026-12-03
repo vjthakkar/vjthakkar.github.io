@@ -240,7 +240,7 @@
       ['Laser the backplate', [[11, 30, 11, 30, 24, 'lab']]],
       ['Solder and test', [[11, 30, 12, 1, 0, 'lab']]],
       ['Leaf vinyl: design + cut', [[12, 1, 12, 1, 24, 'lab']]],
-      ['Keycaps, photos, eFolio', [[12, 2, 12, 3, 12, '']]],
+      ['Keycaps, finishing, eFolio', [[12, 2, 12, 3, 12, '']]],
       ['Present', [[12, 3, 12, 3, 24, 'lab']]],
     ];
     let h = '<div></div><div class="ax">' + [[11, 10], [11, 17], [11, 24], [12, 1]].map(([m, dd]) => `<span style="left:${P(m, dd, 12)}%">${m === 11 ? 'Nov' : 'Dec'} ${dd}</span>`).join('') + `<span style="left:${P(12, 3, 12)}%;color:#FF8A57">Due</span></div>`;
@@ -255,7 +255,7 @@
   /* ---------- hours ---------- */
   const ht = $('#kb-hours');
   if (ht) {
-    const HR = [['Pitch and research', 'O-ring hardness, case revisions, parts', 3, 0], ['Picking the case and slicing', 'STEP comparison, sending the file', 2, 0], ['Printing the case', 'Prusa XL, unattended', 0, 17.1], ['Backplate design', 'three versions of the map', 4, 0], ['Laser', 'setup, then engrave and cut', .5, .5], ['Stabilizers', 'strip, lube, refit', 0, 1.5], ['Switches', 'seating 66 into the plate', 0, 1], ['Soldering', 'about 130 joints at 660 °F', 0, 2], ['Testing', 'KeyboardTester, one missed joint', .1, .25], ['Leaf vinyl', 'measuring, file, cut, weed, apply', 1.5, 1], ['Keycaps and O-ring', 'final assembly', 0, .75], ['This page', 'photos, writing, the 3D model', 5, 0]];
+    const HR = [['Pitch and research', 'O-ring hardness, case revisions, parts', 3, 0], ['Picking the case and slicing', 'STEP comparison, sending the file', 2, 0], ['Printing the case', 'Prusa XL, unattended', 0, 17.1], ['Backplate design', 'three versions of the map', 4, 0], ['Laser', 'setup, then engrave and cut', .5, .5], ['Stabilizers', 'strip, lube, refit', 0, 1.5], ['Switches', 'seating 66 into the plate', 0, 1], ['Soldering', 'about 130 joints at 660 °F', 0, 2], ['Testing', 'KeyboardTester, one missed joint', .1, .25], ['Leaf vinyl', 'measuring, file, cut, weed, apply', 1.5, 1], ['Keycaps and O-ring', 'final assembly', 0, .75], ['Finishing touches', 'vinyl on, backplate in, last test', 0, .5], ['This page', 'photos, writing, the 3D model', 5, 0]];
     const mx = Math.max(...HR.map(r => r[2] + r[3])), f = v => v === 0 ? '·' : v < 1 ? Math.round(v * 60) + ' min' : (+v.toFixed(1)) + ' h';
     const td = HR.reduce((s, r) => s + r[2], 0), tp = HR.reduce((s, r) => s + r[3], 0);
     $('tbody', ht).innerHTML = HR.map((r, i) => `<tr><td><b style="font-weight:650">${r[0]}</b><br><span class="kb-note">${r[1]}</span></td><td class="n">${f(r[2])}</td><td class="n">${f(r[3])}</td><td class="bar"><div class="kb-hb"><i class="d" style="width:${r[2] / mx * 100}%;transition-delay:${i * 50}ms"></i><i class="p" style="width:${r[3] / mx * 100}%;transition-delay:${i * 50 + 120}ms"></i></div></td></tr>`).join('');
