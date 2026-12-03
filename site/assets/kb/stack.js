@@ -151,7 +151,7 @@ async function boot(host) {
     setTimeout(() => {
       panel.querySelector('.kb-panel__img img').src = root + p.img;
       panel.querySelector('.kb-panel__img img').alt = p.alt;
-      panel.querySelector('[data-p-kick]').textContent = p.kick;
+      { const kk = panel.querySelector('[data-p-kick]'); if (kk) kk.textContent = p.kick || ''; }
       panel.querySelector('h3').textContent = p.name;
       panel.querySelector('[data-p-text]').textContent = p.text;
       panel.querySelector('dl').innerHTML = p.spec.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');

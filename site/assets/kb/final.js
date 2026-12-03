@@ -146,9 +146,9 @@
     if (bottom || flash) s += `<line x1="${u(-30)}" x2="${u(30)}" y1="${u(258)}" y2="${u(258)}" stroke="${C.orange}" stroke-width="${u(3)}" stroke-linecap="round" opacity="${Math.max(bottom ? .55 : 0, flash)}"/>`;
     if (c.fam === 'clicky' && dd > 1.45 && dd < 2.3) s += `<text x="${u(84)}" y="${u(124)}" font-family="Archivo, sans-serif" font-weight="800" font-size="${Math.max(13, u(15))}" fill="${c.c}" text-anchor="end">click</text>`;
     s += `</g>`;
-    const label = bottom ? 'bottomed out' : on ? 'leaves touching · key sent' : c.fam === 'tactile' && bumpPush > 2 ? 'over the bump' : 'leaves apart';
+    const label = bottom ? 'bottomed out' : on ? 'leaves touching, key registered' : c.fam === 'tactile' && bumpPush > 2 ? 'pushing over the bump' : 'leaves apart';
     s += `<text x="${W / 2}" y="${H - 24}" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="22" fill="${C.ink}">${Math.round(f)}<tspan font-size="12" font-weight="600" fill="${C.ink3}"> gf</tspan></text>`;
-    s += `<text x="${W / 2}" y="${H - 6}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="${on ? '#B63A0A' : C.ink3}">${label}</text>`;
+    s += `<text x="${W / 2}" y="${H - 6}" text-anchor="middle" font-family="Archivo, sans-serif" font-size="12" fill="${on ? '#B63A0A' : C.ink3}">${label}</text>`;
     svg.innerHTML = s;
     function P(x, y) { return `${u(x)} ${u(y)}`; }
   }
@@ -175,11 +175,11 @@
 
   /* ---------- mounting: a damped spring per style ---------- */
   const M = [
-    { k: 'tray', n: 'Tray mount', kk: 900, cc: 48, flex: .15, t: 'Screws go through the PCB into posts on the case floor. Cheap and rigid, so most store-bought boards use it. Keys right above a screw feel noticeably harder than the ones between.', own: '' },
-    { k: 'top', n: 'Top mount', kk: 520, cc: 30, flex: .3, t: 'The plate is screwed to a lip on the top half of the case. Even, a little softer than tray, and common on older enthusiast boards.', own: '' },
-    { k: 'gasket', n: 'Gasket mount', kk: 200, cc: 13, flex: .6, t: 'Foam or rubber strips sandwich the plate so it floats between the two halves. Softer, quieter, and it gives a bit when you press hard.', own: '' },
-    { k: 'oring', n: 'O-ring mount', kk: 130, cc: 7.5, flex: .78, t: 'One silicone ring wraps the edge of the plate and PCB, then rests on small posts in the case through notches in the PCB. Friction holds the whole thing in. There are no screws to the case at all.', own: 'This is the Bakeneko. I ran the 50A ring, the middle hardness.' },
-    { k: 'plateless', n: 'Plateless', kk: 95, cc: 6, flex: .9, t: 'No plate. The switches hang off their solder joints to the PCB, so the whole board flexes. Very soft and deep sounding, and a bit wobbly if you go looking for it.', own: 'My Arc60 is built this way. Typing on it is why I started caring about mounts at all.' },
+    { k: 'tray', n: 'Tray mount', kk: 900, cc: 48, flex: .15, t: 'Screws go through the PCB into posts on the floor of the case. It’s cheap and rigid, which is why most store-bought keyboards use it, and the keys right above a screw feel harder than the ones in between.', own: '' },
+    { k: 'top', n: 'Top mount', kk: 520, cc: 30, flex: .3, t: 'The plate screws to a lip on the top half of the case. It feels even and a bit softer than a tray mount, and it was common on older enthusiast boards.', own: '' },
+    { k: 'gasket', n: 'Gasket mount', kk: 200, cc: 13, flex: .6, t: 'Strips of foam or rubber sandwich the plate so it floats between the two halves of the case. It’s softer and quieter, and it gives a little when you press hard.', own: '' },
+    { k: 'oring', n: 'O-ring mount', kk: 130, cc: 7.5, flex: .78, t: 'One silicone ring wraps around the edge of the plate and PCB and rests on small posts in the case through notches in the PCB. Friction holds everything in place, and nothing is screwed into the case at all.', own: 'This is how the Bakeneko is mounted, and I used the 50A ring, which is the middle hardness.' },
+    { k: 'plateless', n: 'Plateless', kk: 95, cc: 6, flex: .9, t: 'There’s no plate, so the switches hang off their solder joints to the PCB and the whole board flexes. It’s very soft and sounds deep, though it feels a little wobbly if you go looking for it.', own: 'My Arc60 is built this way, and typing on it is why I started caring about mounts in the first place.' },
   ];
   const mt = $('#kb-mtabs'), mf = $('#kb-mfig'), mT = $('#kb-mtitle'), mX = $('#kb-mtext'), mO = $('#kb-mown'), mBar = $('#kb-mbar');
   let ms = 3, y = 0, vy = 0, running = false;

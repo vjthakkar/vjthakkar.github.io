@@ -6,7 +6,6 @@
 .kb { --leaf: #2F6B47; --leaf-2: #8FB59A; --birch: #E6D3B0; }
 
 /* ---------- small shared bits ---------- */
-.kb-eyebrow { font-family: var(--mono); font-size: .76rem; color: var(--accent-ink); margin: 0 0 14px; }
 .kb-night .kb-eyebrow { color: var(--blue-glow); }
 .kb-h2 { font-weight: 800; font-stretch: 118%; text-transform: uppercase; font-size: clamp(2.2rem, 6vw, 5.4rem); letter-spacing: -.045em; line-height: .9; }
 .kb-h3 { font-weight: 800; font-stretch: 114%; font-size: clamp(1.4rem, 2.4vw, 2.1rem); letter-spacing: -.03em; line-height: 1.02; }
@@ -19,11 +18,6 @@
 .kb-band { padding: clamp(80px, 11vw, 170px) 0; }
 .kb-night { background: var(--night); color: var(--night-ink); }
 .kb-paper2 { background: var(--paper-2); }
-.kb-chip { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: .72rem; padding: 5px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap; }
-.kb-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); }
-.kb-chip--lab i { background: var(--blue); }
-.kb-chip--home i { background: var(--leaf); }
-.kb-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .kb-note { font-family: var(--mono); font-size: .74rem; color: var(--ink-3); line-height: 1.6; }
 .kb-night .kb-note { color: var(--night-ink-2); }
 .kb-seg { display: inline-flex; padding: 4px; border-radius: 99px; background: rgba(244, 241, 234, .08); border: 1px solid var(--night-line); }
@@ -34,11 +28,6 @@
 .kb-seg--light button[aria-pressed="true"], .kb-seg--light button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
 
 /* ---------- hero facts ---------- */
-.kb-facts { max-width: calc(var(--max) - 2 * var(--gutter)); margin: clamp(40px, 6vw, 72px) auto 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
-.kb-facts div { padding: 18px 20px 0 0; }
-.kb-facts b { display: block; font-weight: 900; font-stretch: 122%; text-transform: uppercase; font-size: clamp(1.8rem, 3.6vw, 3.4rem); letter-spacing: -.045em; line-height: .95; font-variant-numeric: tabular-nums; }
-.kb-facts span { display: block; margin-top: 8px; font-family: var(--mono); font-size: .74rem; color: var(--ink-3); max-width: 28ch; }
-@media (max-width: 760px) { .kb-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kb-facts div { padding-bottom: 18px; } }
 
 /* ---------- the stack (3D + part tabs) ---------- */
 .kb-stack { background: radial-gradient(110% 80% at 38% 42%, #18304A 0%, var(--night) 62%); color: var(--night-ink); padding: clamp(72px, 9vw, 130px) 0 clamp(48px, 6vw, 80px); overflow: hidden; }
@@ -67,7 +56,6 @@
 .kb-parts__tabs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; }
 @media (max-width: 999px) { .kb-parts__tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .kb-tab { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; border: 1px solid var(--night-line); background: rgba(244, 241, 234, .03); color: var(--night-ink-2); border-radius: 12px; padding: 10px 12px; min-height: 44px; cursor: pointer; font-weight: 650; font-stretch: 106%; font-size: .9rem; transition: background-color .35s var(--ease-out), color .35s, border-color .35s; }
-.kb-tab small { margin-left: auto; order: -1; margin: 0; font-family: var(--mono); font-weight: 400; font-size: .66rem; opacity: .7; }
 .kb-tab:hover { color: var(--night-ink); border-color: rgba(244, 241, 234, .3); }
 .kb-tab[aria-selected="true"] { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 .kb-tab[aria-selected="true"] small { color: var(--accent-ink); opacity: 1; }
@@ -177,10 +165,6 @@
 .kb-log .phase__intro + .phase__intro { margin-top: 10px; }
 .kb-phase-meta { display: grid; gap: 16px; margin-top: 22px; }
 @media (min-width: 900px) { .kb-phase-meta { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } }
-.kb-time { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
-.kb-time div { padding: 12px 12px 0 0; }
-.kb-time b { display: block; font-weight: 900; font-stretch: 120%; font-size: 1.6rem; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
-.kb-time span { font-family: var(--mono); font-size: .7rem; color: var(--ink-3); }
 .kb-aside { margin-top: 18px; padding: 0; color: var(--ink); font-size: .98rem; max-width: 60ch; }
 .kb-aside small { display: block; font-family: var(--mono); font-size: .7rem; color: var(--accent-ink); margin-bottom: 4px; }
 .kb-log .steps { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
@@ -273,3 +257,18 @@
   .kb-green__b img { aspect-ratio: 4 / 5; }
 }
 .kb .cs-title { font-size: min(8.4vw, 7.6rem); }
+
+/* monospace only for numbers and specs on this page; everything that reads as words uses Archivo */
+.kb-note, .kb-3d__load, .kb-3d__hint, .kb-tag, .kb-swatches div, .kb-board figcaption small, .kb-mfig__hint, .kb-meter,
+.kb-line small, .kb-ogimg figcaption, .kb-slide__t span, .kb-slide__k, .kb-hours thead th, .kb-slot small, .kb-aside small,
+.kb .cs-kicker, .kb .cs-meta dt, .kb-log .phase__where, .kb-log .step__n, .kb-log .section-head__note { font-family: var(--sans); letter-spacing: 0; }
+.kb-note { font-size: .86rem; color: var(--ink-2); line-height: 1.55; }
+.kb-line small, .kb-board figcaption small, .kb .cs-meta dt, .kb-log .phase__where { font-size: .82rem; }
+.kb-log .phase__where { color: var(--ink-2); }
+.kb-log .step__n { font-size: .8rem; font-weight: 600; }
+.kb-phase-meta { grid-template-columns: minmax(0, 1fr) !important; max-width: 720px; }
+.kb-log .cs-settings th, .kb-log .cs-settings td, .kb .cs-settings th, .kb .cs-settings td, .kb-panel dl { font-family: var(--sans); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.kb .cs-settings th, .kb-log .cs-settings th, .kb-panel dt { color: var(--ink-3); font-size: .84rem; }
+.kb .cs-settings td, .kb-log .cs-settings td { font-size: .92rem; }
+.kb-panel dl { font-size: .84rem; }
+.kb-3d__bar .kb-seg { background: rgba(10, 22, 38, .9); }
