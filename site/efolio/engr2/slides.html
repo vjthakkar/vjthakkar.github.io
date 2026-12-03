@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maker Lab Projects, the quarter · ENGR 2 · Vir Thakkar</title>
+<meta name="description" content="My ENGR 2 end-of-quarter presentation: five Maker Lab projects and the Bombayneko65 keyboard they led up to.">
+<meta name="theme-color" content="#0A1626">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../assets/kb/final.css">
+<link rel="stylesheet" href="../../assets/kb/deck.css">
+<script type="importmap">{"imports":{"three":"../../assets/vendor/three/three.module.min.js","three/addons/":"../../assets/vendor/three/addons/"}}</script>
+<script src="../../assets/kb/final.js" defer></script>
+<script src="../../assets/kb/deck.js" defer></script>
+<script type="module" src="../../assets/kb/stack.js"></script>
+</head>
+<body class="dk-body">
+<main class="dk" id="deck" tabindex="-1" aria-label="Presentation">
+
+<!-- 1 · title -->
+<section class="dk-s dk-title" data-title="Title">
+  <img class="dk-title__img" src="../../assets/img3/final-three-quarter.jpg" alt="The finished Bombayneko65 keyboard with green and cream keycaps in a white case wrapped in leaf vinyl">
+  <div class="dk-title__txt">
+    <h1>Maker Lab Projects</h1>
+    <p>ENGR 2, Fall 2026 <span>Vir Thakkar</span></p>
+  </div>
+  <aside class="dk-notes">This quarter I made five things in the Maker Lab, each on a machine I hadn’t used before, and then a keyboard that pulled most of them together. I’ll go through each project quickly with what I learned from it, and then spend most of the time on the keyboard.</aside>
+</section>
+
+<!-- 2 · the quarter -->
+<section class="dk-s dk-quarter" data-title="The quarter">
+  <h2 class="dk-h">The quarter, week by week</h2>
+  <div class="dk-track">
+    <svg class="dk-track__line" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 10 H1000"/></svg>
+    <div class="dk-track__ticks" aria-hidden="true"><span style="--w:1">Wk 1</span><span style="--w:2">Wk 2</span><span style="--w:3">Wk 3</span><span style="--w:4">Wk 4</span><span style="--w:5">Wk 5</span><span style="--w:6">Wk 6</span><span style="--w:7">Wk 7</span><span style="--w:8">Wk 8</span><span style="--w:9">Wk 9</span><span style="--w:10">Wk 10</span></div>
+    <ol class="dk-track__items">
+      <li style="--x:11.1%"><img src="../../assets/img/notebook-sm.jpg" alt=""><b>Design notebook</b><span>Silhouette Cameo</span></li>
+      <li style="--x:27.8%"><img src="../../assets/img/sign-glow-sm.jpg" alt=""><b>KSCU ON AIR sign</b><span>Epilog laser</span></li>
+      <li style="--x:44.4%"><img src="../../assets/img/box-hero-sm.jpg" alt=""><b>Flat to box</b><span>Epilog laser</span></li>
+      <li style="--x:66.7%"><img src="../../assets/img/stand-heart-sm.jpg" alt=""><b>Phone stand</b><span>Fusion 360, Prusa MINI</span></li>
+      <li style="--x:83.3%" ><img src="../../assets/img/vir-r-sm.jpg" alt=""><b>VIR nameplate</b><span>Carvey and laser</span></li>
+      <li style="--x:100%" class="dk-track__final"><img src="../../assets/img3/final-three-quarter-sm.jpg" alt=""><b>Bombayneko65</b><span>Printer, laser, Cameo and a soldering iron</span></li>
+    </ol>
+  </div>
+  <p class="dk-foot">Each project put me on a new machine, and the final one needed most of them at once.</p>
+  <aside class="dk-notes">Every couple of weeks we moved to a new machine. Vinyl first, then the laser twice, then 3D printing, then the Carvey. By the time the final came around I’d used everything in the lab at least once, which is what made a keyboard possible. It needed the printer, the laser and the Cameo, and I added soldering on top.</aside>
+</section>
+
+<!-- 3 · Design notebook -->
+<section class="dk-s dk-proj" data-title="Design notebook">
+  <figure class="dk-proj__a"><img src="../../assets/img/notebook.jpg" alt="The notebook cover with a vinyl India flag inside the shape of India and a cricket bat"></figure>
+  <figure class="dk-proj__b"><img src="../../assets/img/notebook-cut.jpg" alt="The soccer graphic I dropped next to the simpler cricket bat"></figure>
+  <div class="dk-proj__txt">
+    <h2 class="dk-h">Design notebook</h2>
+    <p class="dk-meta">Week 2 · Silhouette Cameo</p>
+    <p class="dk-what">A notebook cover about India and cricket, cut and layered in vinyl.</p>
+    <h3>What I learned</h3>
+    <p>More detail doesn’t make a better design when you have to cut and weed it yourself. I simplified the flag, swapped a soccer ball for a bat, and learned that the order you lay the colors down matters as much as the cut.</p>
+    <h3>Where it showed up in the keyboard</h3>
+    <p>The leaf vinyl on the keyboard walls. I kept every gap at least 0.84 mm wide so it would weed without tearing.</p>
+  </div>
+  <aside class="dk-notes">My first project was the notebook. I put the Indian flag inside the shape of India and a cricket bat, because both are a big part of me. The soccer ball I tried first was way too detailed to cut, and I laid the green down before the white, which made lining up the blue circle a pain. The main thing I took away was to design for what the machine and my hands can actually do, and that came straight back for the leaf vinyl on the keyboard.</aside>
+</section>
+
+<!-- 4 · KSCU ON AIR sign -->
+<section class="dk-s dk-proj dk-proj--flip" data-title="KSCU ON AIR sign">
+  <figure class="dk-proj__a"><img src="../../assets/img/sign-glow.jpg" alt="The edge-lit KSCU ON AIR acrylic sign glowing blue"></figure>
+  <figure class="dk-proj__b"><img src="../../assets/img2/sign-laser-file.jpg" alt="The KSCU logo set up in the laser software"></figure>
+  <div class="dk-proj__txt">
+    <h2 class="dk-h">KSCU ON AIR sign</h2>
+    <p class="dk-meta">Weeks 3–4 · Epilog laser</p>
+    <p class="dk-what">An edge-lit acrylic sign for the KSCU studio, where I’m Web Director.</p>
+    <h3>What I learned</h3>
+    <p>Black fills engrave and red hairlines cut, so one file can do both jobs. I also learned to measure the base before designing and to run a test on scrap before the real piece.</p>
+    <h3>Where it showed up in the keyboard</h3>
+    <p>The birch backplate used the same split, every street as a black fill and the outline and screw holes as red hairlines.</p>
+  </div>
+  <aside class="dk-notes">Next was the ON AIR sign for KSCU, my first time on the laser. The big lesson was raster versus vector, black fills engrave and red hairlines cut, and the machine picks power and speed by color. I also nearly cut the antenna off the logo before catching it. That same file setup is exactly how I made the keyboard backplate.</aside>
+</section>
+
+<!-- 5 · Flat to box -->
+<section class="dk-s dk-proj" data-title="Flat to box">
+  <figure class="dk-proj__a"><img src="../../assets/img/box-hero.jpg" alt="The finger-jointed plywood coffin box with a cross in the lid"></figure>
+  <figure class="dk-proj__b"><img src="../../assets/img/box-panels.jpg" alt="The recut panels laid out on the scrap plywood"></figure>
+  <div class="dk-proj__txt">
+    <h2 class="dk-h">Flat to box</h2>
+    <p class="dk-meta">Week 5 · Epilog laser</p>
+    <p class="dk-what">A finger-jointed plywood box, cut flat and assembled without glue.</p>
+    <h3>What I learned</h3>
+    <p>My first cut came out short because of a 0.25 in Y offset I didn’t know about. I recut the panels diagonally on the scrap I had left. Learn the machine before production, and leave margin on the sheet.</p>
+    <h3>Where it showed up in the keyboard</h3>
+    <p>I had one usable scrap of birch for the backplate, so I measured the open area against the bed rulers before cutting.</p>
+  </div>
+  <aside class="dk-notes">The box is where I learned the machine can surprise you. I didn’t account for a quarter-inch offset on the 40 watt laser, so the top and bottom came out short, and I had to rotate the replacement panels to fit on what plywood I had left. It still went together tight. When I only had one piece of birch for the keyboard, I measured everything against the bed first because of this.</aside>
+</section>
+
+<!-- 6 · Phone stand -->
+<section class="dk-s dk-proj dk-proj--flip" data-title="Phone stand">
+  <figure class="dk-proj__a"><img src="../../assets/img/stand-heart.jpg" alt="The phone stand in Fusion 360 with a heart and rings engraved on the back"></figure>
+  <figure class="dk-proj__b"><img src="../../assets/img/stand-slicer.jpg" alt="The Prusa MINI screen showing the sliced phone stand"></figure>
+  <div class="dk-proj__txt">
+    <h2 class="dk-h">Phone stand</h2>
+    <p class="dk-meta">Week 7 · Fusion 360 and the Prusa MINI</p>
+    <p class="dk-what">A birthday present for my mom, with her name on the front and a heart on the back.</p>
+    <h3>What I learned</h3>
+    <p>An STL comes in as a mesh that’s hard to edit, so I found a STEP file and moved to Fusion 360, which I already knew. Weston also talked me out of a speaker version that would have been very hard to print.</p>
+    <h3>Where it showed up in the keyboard</h3>
+    <p>I opened the STEP files of both keyboard case versions and measured them before giving up 17 hours of printer time.</p>
+  </div>
+  <aside class="dk-notes">The phone stand was a gift for my mom, who sees patients online. I wanted it to double as a passive speaker, but that would have been really hard to print, so I kept the stand simple and spent the time on her name and the engraving on the back. Fighting with an STL mesh taught me why STEP files matter, and that’s how I compared the keyboard case files before printing.</aside>
+</section>
+
+<!-- 7 · VIR nameplate -->
+<section class="dk-s dk-proj" data-title="VIR nameplate">
+  <figure class="dk-proj__a"><img src="../../assets/img/vir-r.jpg" alt="A clear acrylic registered mark sitting in its carved maple pocket"></figure>
+  <figure class="dk-proj__b"><img src="../../assets/img2/vir-board-4.jpg" alt="The maple board with all three carved symbols"></figure>
+  <div class="dk-proj__txt">
+    <h2 class="dk-h">VIR nameplate</h2>
+    <p class="dk-meta">Weeks 8–9 · Carvey and Epilog laser</p>
+    <p class="dk-what">My name in symbols, carved into hard maple with clear acrylic inlays.</p>
+    <h3>What I learned</h3>
+    <p>Two machines had to agree. The solid pieces dropped straight in, but the thin hand and rings were too tight, because bit size and kerf matter far more on skinny parts. I recut them in five graded sizes to find the fit.</p>
+    <h3>Where it showed up in the keyboard</h3>
+    <p>The backplate pocket left 0.25 mm at the corners, and this time it fit on the first try.</p>
+  </div>
+  <aside class="dk-notes">The nameplate spells VIR in symbols, a victory hand, an info icon and a registered mark, and it became the logo on my site. It was the first project where two machines had to agree. The thick pieces fit, but the thin rings were too tight, so I recut them in five sizes. Clearances were on my mind for the whole keyboard after this.</aside>
+</section>
+
+<!-- 8 · final project -->
+<section class="dk-s dk-final" data-title="Bombayneko65">
+  <div class="dk-final__txt">
+    <h2 class="dk-h">Bombayneko65</h2>
+    <p class="dk-what">A 65% keyboard I printed, engraved, cut and soldered myself. It’s the first board I’ve ever soldered.</p>
+    <dl class="dk-why">
+      <div><dt>O-ring mount</dt><dd>kkatano’s open-source Bakeneko holds the plate and PCB with one silicone ring and no screws, so it types soft and a little bouncy.</dd></div>
+      <div><dt>Unikorn-style case</dt><dd>I printed novesce’s remix because it adds a pocket for a backplate, which is the part of the Unikorn people remember.</dd></div>
+      <div><dt>Mumbai’s green side</dt><dd>Malabar Hill engraved in birch, leaf vinyl on the walls and Botanical keycaps on top.</dd></div>
+    </dl>
+  </div>
+  <div class="dk-final__3d">
+    <div class="kb-3d" data-stack data-root="../../" tabindex="-1">
+      <div class="kb-3d__load">Loading the model</div>
+      <div class="kb-tags" aria-hidden="true"></div>
+      <div class="kb-3d__bar">
+        <div class="kb-seg" role="group" aria-label="View"><button type="button" data-explode="0" aria-pressed="true">Assembled</button><button type="button" data-explode="1" aria-pressed="false">Exploded</button></div>
+        <div class="kb-seg"><button type="button" data-flip aria-pressed="false">Flip it over</button><button type="button" data-orig aria-pressed="false">Compare kkatano’s original</button></div>
+      </div>
+    </div>
+    <div class="dk-hidden" aria-hidden="true">
+      <div role="tablist"><button class="kb-tab" data-part="cap" aria-selected="true">Keycaps</button><button class="kb-tab" data-part="switch">Switches</button><button class="kb-tab" data-part="plate">Plate</button><button class="kb-tab" data-part="ring">O-ring</button><button class="kb-tab" data-part="pcb">PCB</button><button class="kb-tab" data-part="case">Case</button><button class="kb-tab" data-part="back">Backplate</button></div>
+      <div class="kb-panel"><figure class="kb-panel__img"><img alt=""></figure><div><h3></h3><p data-p-text></p></div><dl></dl></div>
+    </div>
+  </div>
+  <aside class="dk-notes">For the final I built a keyboard, which I’ve been into since lockdown in Mumbai but never soldered myself. It’s based on kkatano’s open-source Bakeneko, which holds everything in with one O-ring instead of screws. I printed a remix of the case that has a pocket for a backplate like the Unikorn, and themed it after the green side of Mumbai. This model is the real CAD, and you can see the layers come apart: keycaps, switches, plate, O-ring, PCB, case and the birch backplate with Malabar Hill on it.</aside>
+</section>
+
+<!-- 9 · timeline and results -->
+<section class="dk-s dk-results" data-title="Timeline and results">
+  <div class="dk-results__plan">
+    <h2 class="dk-h">Timeline and results</h2>
+    <div class="dk-gantt"><div class="kb-gantt" id="kb-gantt"></div>
+      <div class="kb-slide__k"><span><i style="background:#FF5B1F"></i>In class or in the Maker Lab</span><span><i style="background:#8FB59A"></i>Outside class</span><span><i style="background:repeating-linear-gradient(135deg,#E6D3B0 0 4px,#cdb68f 4px 8px)"></i>Machine running on its own</span></div>
+    </div>
+    <p class="dk-numbers">17 h 5 min to print the case, one scrap of birch with no second try, about 130 solder joints in 2 hours with one missed on Esc, and $102.26 in parts.</p>
+  </div>
+  <div class="dk-results__shots">
+    <figure class="r1"><img src="../../assets/img3/final-corner-left.jpg" alt="The leaf vinyl wrapping the front left corner of the case"></figure>
+    <figure class="r2"><img src="../../assets/img3/backplate-fit-angle.jpg" alt="The engraved birch backplate screwed into the bottom of the case"></figure>
+    <figure class="r3"><img src="../../assets/img2/kb-step-31-sm.jpg" alt="Soldering the switches at the Maker Lab station"></figure>
+  </div>
+  <aside class="dk-notes">This is the plan I made after the pitch, updated to what actually happened. The case printed on Nov 20 and took 17 hours. The backplate went from a metal weight to acrylic to birch, and I only had one piece of scrap birch big enough, so I got one shot at it, and it dropped right in. Soldering took about two hours. When I tested it, everything worked except Esc, and it turned out I’d skipped one pin. One joint fixed it.</aside>
+</section>
+
+<!-- 10 · what I learned -->
+<section class="dk-s dk-learn" data-title="What I learned">
+  <h2 class="dk-h">What I’m taking from the quarter</h2>
+  <div class="dk-chain" aria-hidden="true">
+    <svg class="dk-chain__lines" viewBox="0 0 1000 300" preserveAspectRatio="none"><path pathLength="1" d="M100 0 C 300 40, 600 260, 860 160"/><path pathLength="1" d="M290 0 C 420 40, 640 230, 860 160"/><path pathLength="1" d="M480 0 C 560 40, 690 200, 860 160"/><path pathLength="1" d="M670 0 C 720 40, 770 170, 860 160"/><path pathLength="1" d="M860 0 C 870 70, 880 110, 860 160"/></svg>
+    <span style="--x:10%">Layer order</span><span style="--x:29%">Raster and vector</span><span style="--x:48%">Machine offsets</span><span style="--x:67%">STEP files</span><span style="--x:86%">Kerf and fit</span>
+    <b>Bombayneko65</b>
+  </div>
+  <div class="dk-learn__txt">
+    <p>Every project taught me something about a machine, and the keyboard is where I had to use all of it at once, with no room for a second try on the backplate. The case, the birch and the vinyl only fit because every number came from the same CAD model.</p>
+    <p>The habit I’m keeping is testing small before committing big. I skipped it on the sign and the box and paid for it, and on the keyboard it would have caught the missed joint before I ever plugged it in.</p>
+  </div>
+  <p class="dk-foot">Thank you. Everything from this quarter is at <b>vjthakkar.github.io</b></p>
+  <aside class="dk-notes">Looking back, each project gave me one piece the keyboard needed. Layer order from the notebook, raster and vector from the sign, machine offsets from the box, STEP files from the phone stand and clearances from the nameplate. The biggest change for me is testing small before committing to the real thing. I skipped that early in the quarter and it cost me, and on the keyboard a checklist of joints would have caught Esc right away. Thanks, and everything’s on my site if you want to look closer.</aside>
+</section>
+
+</main>
+<div class="dk-ui" aria-hidden="false">
+  <div class="dk-bar"><i></i></div>
+  <p class="dk-count"><span data-n>1</span> / <span data-t>10</span></p>
+  <div class="dk-help">Arrow keys or click to move · N for notes · F for full screen</div>
+  <div class="dk-notepanel" hidden><b data-nt></b><p data-np></p><small data-timer>0:00</small></div>
+</div>
+<script type="application/json" id="kb-parts">
+[{"k": "cap", "short": "Keycaps", "kick": "", "name": "Keycaps", "text": "GMK Botanical, designed by Hazzy in 2020. The letters are cream and the modifiers are sage, with Esc and Enter in dark green. The set is about plants taking over an office, which fit the Mumbai greenery idea without me having to stretch it.", "spec": [["Maker", "GMK, Germany"], ["Profile", "Cherry"], ["Material", "Doubleshot ABS"], ["Designer", "Hazzy, 2020"]], "img": "assets/img3/final-corner-left.jpg", "alt": "Close-up of the Botanical keycaps on the left side of the board"}, {"k": "switch", "short": "Switches", "kick": "", "name": "Switches", "text": "Gateron Smoothies, which are linear, so there’s no bump or click on the way down. The housing and stem are both POM, a slippery plastic that gets smoother the more you type on it. They register at 40 gf, a little lighter than the KTT Strawberries in my Vega.", "spec": [["Type", "Linear"], ["Registers at", "40 gf, 2.0 mm"], ["Total travel", "3.6 mm"], ["Spring", "22 mm, two-stage"], ["Housing", "Full POM, factory lubed"]], "img": "assets/img2/kb-step-09-sm.jpg", "alt": "A tray of Gateron Smoothie switches"}, {"k": "plate", "short": "Plate", "kick": "", "name": "Plate", "text": "FR4 is the same fiberglass circuit boards are made of. It holds all 66 switches at the same height and spacing, and since it flexes more than aluminum it works well with a bouncy mount.", "spec": [["Material", "FR4 fiberglass"], ["Thickness", "1.5 mm"], ["Size", "304.8 × 95.25 mm"], ["Source", "KeyDapt kit"]], "img": "assets/img2/kb-step-08-sm.jpg", "alt": "The black FR4 plate"}, {"k": "ring", "short": "O-ring", "kick": "", "name": "O-ring", "text": "This is what holds the whole board in. The ring stretches around the edge of the plate and PCB and grips posts inside the case through notches in the PCB, so nothing is screwed down. 30A is bouncier and 70A is stiffer, and I went with 50A in the middle.", "spec": [["Material", "Silicone"], ["Hardness", "50A"], ["Size", "AS568-264 (kkatano’s spec)"], ["Held by", "Friction only"]], "img": "assets/img2/kb-step-04-sm.jpg", "alt": "The kit, with the O-rings in a bag in the middle"}, {"k": "pcb", "short": "PCB", "kick": "", "name": "PCB", "text": "Mason at KeyDapt added this solder PCB to my order for free, already flashed with VIA firmware, and it’s the reason this turned into a soldering project. All 130 or so joints on it are mine, including the one I missed.", "spec": [["Firmware", "Preflashed, VIA"], ["Joints", "~130, two per switch"], ["Iron", "Weller, 660 °F"], ["USB", "USB-C daughterboard, JST cable"]], "img": "assets/img2/kb-step-40-sm.jpg", "alt": "Macro of solder joints next to the controller chip"}, {"k": "case", "short": "Case", "kick": "", "name": "Case", "text": "This is the “more flexy” version of novesce’s remix of kkatano’s Bakeneko65. It has a sharper side profile and a pocket underneath for the backplate, and I printed it on the Maker Lab’s Prusa XL. The compare button swaps in kkatano’s original so you can see the difference.", "spec": [["Printer", "Prusa XL, 0.4 mm nozzle"], ["Layers · infill", "0.2 mm · 40%"], ["Time", "17 h 5 min, Nov 20"], ["Material", "White PLA+, 265 g"], ["Typing angle", "6°"]], "img": "assets/img2/kb-step-01-sm.jpg", "alt": "The case on the Prusa XL bed"}, {"k": "back", "short": "Backplate", "kick": "", "name": "Backplate", "text": "Every street and staircase on Malabar Hill from OpenStreetMap, engraved into the only usable piece of scrap birch in the lab. The blank patch on one end is the forest around Doongerwadi, which doesn’t have any roads.", "spec": [["Laser", "Epilog Zing, 40 W"], ["Engrave", "500 DPI · 70% speed · 100% power"], ["Cut", "25% speed · 25% power · 500 Hz"], ["Size", "264.75 × 86.24 mm, 4 × M3"]], "img": "assets/img2/kb-step-29-sm.jpg", "alt": "The engraved backplate in the case"}]
+</script>
+</body>
+</html>

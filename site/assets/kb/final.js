@@ -232,10 +232,10 @@
     const rows = [
       ['Pitch', [[11, 10, 11, 10, 24, 'lab']]],
       ['Research: O-ring, case files', [[11, 10, 11, 17, 0, '']]],
-      ['Kit ordered → arrives Nov 16', [[11, 11, 11, 16, 24, '']]],
+      ['Kit ordered, arrives Nov 16', [[11, 11, 11, 16, 24, '']]],
       ['Pick case revision, send to Weston', [[11, 16, 11, 17, 24, '']]],
       ['Print: 17 h 5 min (Nov 20)', [[11, 20, 11, 20, 24, 'mach']]],
-      ['Backplate: metal → acrylic → birch', [[11, 17, 11, 29, 24, '']]],
+      ['Backplate: metal, acrylic, birch', [[11, 17, 11, 29, 24, '']]],
       ['Lube stabs, seat switches', [[11, 29, 11, 30, 12, '']]],
       ['Laser the backplate', [[11, 30, 11, 30, 24, 'lab']]],
       ['Solder and test', [[11, 30, 12, 1, 0, 'lab']]],
