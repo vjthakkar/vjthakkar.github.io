@@ -1,37 +1,44 @@
-/* Vir Thakkar portfolio. Plain JavaScript, no libraries. */
+/* Vir Thakkar portfolio. Plain JavaScript, no libraries.
+   Animation rules for this file: move things with transform and opacity only, run a
+   requestAnimationFrame loop only while something is actually moving, and stop work
+   for anything that is off screen. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const lerp = (a, b, t) => a + (b - a) * t;
+  const onView = (el, cb, opts) => new IntersectionObserver(([e]) => cb(e.isIntersecting, e), opts).observe(el);
 
-  /* ---------- cursor ---------- */
+  /* ---------- custom cursor (desktop only) ---------- */
   const cursor = $('.cursor');
-  const mouse = { x: -100, y: -100, seen: false };
   if (cursor && fine) {
     document.body.classList.add('has-cursor');
     const label = $('.cursor__label', cursor);
-    let cx = -100, cy = -100;
+    let mx = 0, my = 0, cx = 0, cy = 0, seen = false, running = false;
+    const tick = () => {
+      const k = reduce ? 1 : .22;
+      cx += (mx - cx) * k; cy += (my - cy) * k;
+      cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+      // stop the loop once the dot has caught up with the pointer
+      if (Math.abs(mx - cx) + Math.abs(my - cy) > .2) requestAnimationFrame(tick); else running = false;
+    };
     addEventListener('pointermove', e => {
-      mouse.x = e.clientX; mouse.y = e.clientY;
-      if (!mouse.seen) { mouse.seen = true; cx = mouse.x; cy = mouse.y; cursor.classList.add('is-on'); }
+      mx = e.clientX; my = e.clientY;
+      if (!seen) { seen = true; cx = mx; cy = my; cursor.classList.add('is-on'); }
+      if (!running) { running = true; requestAnimationFrame(tick); }
     }, { passive: true });
     document.addEventListener('pointerleave', () => cursor.classList.remove('is-on'));
-    document.addEventListener('pointerenter', () => mouse.seen && cursor.classList.add('is-on'));
-    const tick = () => {
-      cx = lerp(cx, mouse.x, reduce ? 1 : .22); cy = lerp(cy, mouse.y, reduce ? 1 : .22);
-      cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-      requestAnimationFrame(tick);
-    };
-    tick();
+    document.addEventListener('pointerenter', () => seen && cursor.classList.add('is-on'));
+    let state = '';
     document.addEventListener('pointerover', e => {
       const t = e.target.closest('[data-cursor], a, button, summary, .key');
-      cursor.classList.remove('is-big', 'is-link');
-      if (!t) return;
-      if (t.dataset.cursor) { label.textContent = t.dataset.cursor; cursor.classList.add('is-big'); }
-      else cursor.classList.add('is-link');
+      const next = !t ? '' : t.dataset.cursor ? 'big:' + t.dataset.cursor : 'link';
+      if (next === state) return; // only touch the DOM when the cursor actually changes
+      state = next;
+      cursor.classList.toggle('is-big', next.startsWith('big:'));
+      cursor.classList.toggle('is-link', next === 'link');
+      if (next.startsWith('big:')) label.textContent = next.slice(4);
     });
   }
 
@@ -40,130 +47,110 @@
     $$('[data-magnetic]').forEach(el => {
       el.addEventListener('pointermove', e => {
         const r = el.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        el.style.transform = `translate(${dx * .22}px, ${dy * .32}px)`;
+        el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px, ${(e.clientY - r.top - r.height / 2) * .32}px)`;
       });
       el.addEventListener('pointerleave', () => { el.style.transform = ''; });
     });
   }
 
-  /* ---------- hero: the VIR mark, lit like edge-lit acrylic under the cursor ---------- */
+  /* ---------- hero: the VIR mark, lit like edge-lit acrylic ----------
+     A round window onto the orange fill follows the pointer. The window moves one way and
+     the image inside it moves the other, both by transform, so the letters stay put and
+     nothing repaints. The mark's position is measured on enter, resize and scroll only. */
   const hero = $('.hero');
-  const svg = $('.mark');
-  if (hero && svg) {
-    const dot = $('.lens-dot', svg), flood = $('.lens-flood', svg);
-    const pt = svg.createSVGPoint();
-    let tx = 150, ty = 55, x = 150, y = 55, r = 34, tr = 34, over = false, t0 = performance.now();
-    const toSvg = (cx, cy) => { pt.x = cx; pt.y = cy; const m = svg.getScreenCTM(); return m ? pt.matrixTransform(m.inverse()) : { x: 150, y: 55 }; };
-    hero.addEventListener('pointermove', e => {
-      const p = toSvg(e.clientX, e.clientY);
-      tx = p.x; ty = p.y; over = true;
-      const inMark = p.x > -10 && p.x < 310 && p.y > -10 && p.y < 120;
-      tr = inMark ? 40 : 26;
-    }, { passive: true });
-    hero.addEventListener('pointerleave', () => { over = false; tr = 34; });
-    // tap or click the mark to switch the light fully on, again to switch it off
-    let lit = false;
-    $('.hero__mark').addEventListener('click', () => { lit = !lit; flood.setAttribute('opacity', lit ? '1' : '0'); });
-
-    // intro: draw the cut lines, then switch the light on once
-    requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-drawn')));
-    if (!reduce) {
-      setTimeout(() => { flood.setAttribute('opacity', '1'); }, 1700);
-      setTimeout(() => { if (!lit) flood.setAttribute('opacity', '0'); }, 2500);
-    }
-
-    let visible = true;
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
-    const loop = now => {
-      if (visible) {
-        if (!over) { // idle drift across the three symbols
-          const t = (now - t0) / 1000;
-          tx = 150 + Math.sin(t * .55) * 118; ty = 55 + Math.sin(t * 1.1) * 26;
-        }
-        const k = reduce ? 1 : .12;
-        x = lerp(x, tx, k); y = lerp(y, ty, k); r = lerp(r, tr, .1);
-        dot.setAttribute('cx', x.toFixed(2)); dot.setAttribute('cy', y.toFixed(2)); dot.setAttribute('r', r.toFixed(2));
-      }
-      requestAnimationFrame(loop);
+  const mark = $('.hero .mark');
+  if (hero) requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-drawn')));
+  if (hero && mark) {
+    const spot = $('.mark__spot', mark), img = $('img', spot);
+    let box = null, x = 0, y = 0, s = 1, tx = 0, ty = 0, ts = 1, running = false, over = false, flood = false;
+    const measure = () => { box = mark.getBoundingClientRect(); };
+    const tick = () => {
+      const k = reduce ? 1 : .14;
+      x += (tx - x) * k; y += (ty - y) * k; s += (ts - s) * .12;
+      const r = box.width * .113; // half the window
+      spot.style.transform = `translate3d(${x - r}px, ${y - r}px, 0) scale(${s})`;
+      // undo the window's move and scale so the fill inside lines up with the outline
+      const o = (v, c) => ((s - 1) * c - (v - r)) / s;
+      img.style.transform = `translate3d(${o(x, r)}px, ${o(y, r)}px, 0) scale(${1 / s})`;
+      if (Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(ts - s) * 50 > .3) requestAnimationFrame(tick); else running = false;
     };
-    requestAnimationFrame(loop);
+    const aim = e => {
+      tx = e.clientX - box.left; ty = e.clientY - box.top;
+      ts = tx > 0 && tx < box.width && ty > 0 && ty < box.height ? 1.18 : .76;
+      if (!running) { running = true; requestAnimationFrame(tick); }
+    };
+    if (fine) {
+      hero.addEventListener('pointerenter', e => {
+        measure(); over = true;
+        x = tx = e.clientX - box.left; y = ty = e.clientY - box.top;
+        mark.classList.add('is-tracking'); aim(e);
+      });
+      hero.addEventListener('pointermove', e => { if (over) aim(e); }, { passive: true });
+      hero.addEventListener('pointerleave', () => { over = false; mark.classList.remove('is-tracking'); });
+      addEventListener('scroll', () => { if (over) measure(); }, { passive: true });
+      addEventListener('resize', () => { if (over) measure(); });
+    }
+    // tap or click the mark to light it fully, again to switch it off
+    $('.hero__mark').addEventListener('click', () => { flood = !flood; mark.classList.toggle('is-flood', flood); });
+    // intro: one quick flash across the letters
+    if (!reduce) {
+      setTimeout(() => mark.classList.add('is-flood'), 1700);
+      setTimeout(() => { if (!flood) mark.classList.remove('is-flood'); }, 2400);
+    }
   }
+
+  /* ---------- looping animations (the music ticker, the keyboard caret) run only while on screen ---------- */
+  $$('[data-live]').forEach(el => onView(el, on => el.classList.toggle('is-live', on)));
 
   /* ---------- clocks ---------- */
   const clocks = $$('[data-clock]');
-  const setClocks = () => clocks.forEach(c => {
-    try { c.textContent = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: c.dataset.clock }).format(new Date()); } catch (e) {}
-  });
-  if (clocks.length) { setClocks(); setInterval(setClocks, 15000); }
-
-  /* ---------- statement: words fill in as you scroll ---------- */
-  const stmt = $('[data-words]');
-  let words = [];
-  if (stmt) {
-    const text = stmt.textContent.trim();
-    stmt.setAttribute('aria-label', text);
-    stmt.innerHTML = text.split(/\s+/).map(w => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
-    words = $$('.w', stmt);
-    if (reduce) words.forEach(w => w.classList.add('on'));
+  if (clocks.length) {
+    const fmt = new Map();
+    const set = () => clocks.forEach(c => {
+      try {
+        if (!fmt.has(c.dataset.clock)) fmt.set(c.dataset.clock, new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: c.dataset.clock }));
+        c.textContent = fmt.get(c.dataset.clock).format(new Date());
+      } catch (e) {}
+    });
+    set(); setInterval(set, 15000);
   }
 
-  /* ---------- spec rows light up one by one ---------- */
-  const specRows = $$('.spec__rows li');
-  if (specRows.length && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting || e.boundingClientRect.top < 0)), { rootMargin: '0px 0px -42% 0px' });
-    specRows.forEach(li => io.observe(li));
-  }
-
-  /* ---------- reveals ---------- */
+  /* ---------- reveals, and the spec rows that light up one by one ---------- */
   const revs = $$('[data-reveal]');
   if (revs.length) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
     revs.forEach(r => io.observe(r));
   }
+  const specRows = $$('.spec__rows li');
+  if (specRows.length) {
+    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting || e.boundingClientRect.top < 0)), { rootMargin: '0px 0px -42% 0px' });
+    specRows.forEach(li => io.observe(li));
+  }
 
-  /* ---------- maker lab: vertical scroll drives a horizontal track ---------- */
-  const maker = $('.maker'), track = $('[data-track]');
-  const wideEnough = () => innerWidth > 720 && !reduce;
-  const sizeMaker = () => {
-    if (!maker || !track) return;
-    if (!wideEnough()) { maker.style.removeProperty('--maker-h'); maker.classList.add('is-static'); track.style.transform = ''; return; }
-    maker.classList.remove('is-static');
-    const extra = Math.max(0, track.scrollWidth - innerWidth);
-    maker.style.setProperty('--maker-h', `${innerHeight + extra}px`);
-  };
+  /* ---------- headlines that rise in letter by letter ---------- */
+  $$('[data-split]').forEach(hd => {
+    const text = hd.textContent; hd.setAttribute('aria-label', text);
+    let i = 0;
+    hd.innerHTML = text.split(/(\s+)/).map(w => /\s+/.test(w) ? w : `<span class="word" aria-hidden="true">${[...w].map(ch => `<span class="ch" style="--i:${i++}">${ch}</span>`).join('')}</span>`).join('');
+    requestAnimationFrame(() => requestAnimationFrame(() => hd.classList.add('in')));
+  });
 
-  /* ---------- one scroll loop for everything scroll-driven ---------- */
+  /* ---------- the Sports Hub screenshot tilts flat as it scrolls in ---------- */
   const device = $('.device[data-zoom]');
-  let ticking = false;
-  const onScroll = () => {
-    ticking = false;
-    const vh = innerHeight;
-    if (words.length && !reduce) {
-      const r = stmt.closest('.statement').getBoundingClientRect();
-      const p = clamp(-r.top / (r.height - vh), 0, 1);
-      const n = Math.round(p * 1.15 * words.length);
-      words.forEach((w, i) => w.classList.toggle('on', i < n));
-    }
-    if (device && !reduce) {
+  if (device && !reduce) {
+    let ticking = false, visible = false;
+    const update = () => {
+      ticking = false;
       const r = device.getBoundingClientRect();
-      const p = clamp((vh - r.top) / (vh * .85), 0, 1);
-      const e = 1 - Math.pow(1 - p, 3);
+      const e = 1 - Math.pow(1 - clamp((innerHeight - r.top) / (innerHeight * .85), 0, 1), 3);
       device.style.setProperty('--tilt', `${(1 - e) * 16}deg`);
       device.style.setProperty('--s', (.88 + e * .12).toFixed(4));
-    }
-    if (maker && track && wideEnough()) {
-      const r = maker.getBoundingClientRect();
-      const extra = track.scrollWidth - innerWidth;
-      const p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
-      track.style.transform = `translate3d(${-p * extra}px, 0, 0)`;
-    }
-  };
-  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
-  addEventListener('scroll', req, { passive: true });
-  addEventListener('resize', () => { sizeMaker(); req(); });
-  addEventListener('load', () => { sizeMaker(); req(); });
-  sizeMaker(); onScroll();
+    };
+    const req = () => { if (visible && !ticking) { ticking = true; requestAnimationFrame(update); } };
+    onView(device, on => { visible = on; req(); });
+    addEventListener('scroll', req, { passive: true });
+    addEventListener('resize', req);
+  }
 
   /* ---------- keyboard: a 65% layout that follows your real keys ---------- */
   const kbdHost = $('[data-kbd]');
@@ -176,49 +163,44 @@
       [['Ctrl','ControlLeft',1.25],['Win','MetaLeft',1.25],['Alt','AltLeft',1.25],['','Space',6.25],['Alt','AltRight'],['Fn','Fn'],['Ctrl','ControlRight'],['←','ArrowLeft'],['↓','ArrowDown'],['→','ArrowRight']],
     ];
     const pad = .32, gap = .07;
-    let rows = '';
+    let keys = '';
     L.forEach((row, ri) => {
       let cx = 0;
       row.forEach(([lab, code, w = 1]) => {
         const x = pad + cx + gap / 2, y = pad + ri + gap / 2;
-        rows += `<g class="key" data-code="${code}"><rect x="${x.toFixed(3)}" y="${y.toFixed(3)}" width="${(w - gap).toFixed(3)}" height="${(1 - gap).toFixed(3)}" rx=".09"/>` +
-          (lab ? `<text x="${(x + .12).toFixed(3)}" y="${(y + .3).toFixed(3)}">${lab.replace('&', '&amp;').replace('<', '&lt;')}</text>` : '') + `</g>`;
+        keys += `<g class="key" data-code="${code}" data-x="${x.toFixed(2)}" data-y="${y.toFixed(2)}"><rect x="${x.toFixed(3)}" y="${y.toFixed(3)}" width="${(w - gap).toFixed(3)}" height="${(1 - gap).toFixed(3)}" rx=".09"/>` +
+          (lab ? `<text x="${(x + .12).toFixed(3)}" y="${(y + .3).toFixed(3)}">${lab.replace('&', '&amp;').replace('<', '&lt;')}</text>` : '') + '</g>';
         cx += w;
       });
     });
     const W = 16 + pad * 2, H = 5 + pad * 2;
-    kbdHost.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><rect class="case" x="0" y="0" width="${W}" height="${H}" rx=".42" stroke-width=".03"/>${rows}</svg>`;
-    const keyByCode = new Map($$('.key', kbdHost).map(k => [k.dataset.code, k]));
+    kbdHost.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><rect class="case" x="0" y="0" width="${W}" height="${H}" rx=".42" stroke-width=".03"/>${keys}</svg>`;
+    const keyEls = $$('.key', kbdHost);
+    const byCode = new Map(keyEls.map(k => [k.dataset.code, k]));
     const echo = $('.kbd__echo');
-    let echoText = '';
+    let typed = '', inView = false;
     const press = (k, ms = 160) => { k.classList.add('down'); clearTimeout(k._t); k._t = setTimeout(() => k.classList.remove('down'), ms); };
-    let inView = false;
-    new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: .25 }).observe(kbdHost);
+    const type = (ch, back) => { typed = back ? typed.slice(0, -1) : (typed + ch).slice(-36); if (echo) echo.textContent = typed; };
+    onView(kbdHost, on => { inView = on; }, { threshold: .25 });
     addEventListener('keydown', e => {
       if (!inView || e.target.closest('input, textarea, [contenteditable]')) return;
-      const k = keyByCode.get(e.code); if (!k) return;
+      const k = byCode.get(e.code); if (!k) return;
       press(k, 200);
-      if (e.key.length === 1) echoText = (echoText + e.key).slice(-36);
-      else if (e.code === 'Backspace') echoText = echoText.slice(0, -1);
-      if (echo) echo.textContent = echoText;
+      if (e.key.length === 1) type(e.key); else if (e.code === 'Backspace') type('', true);
     });
     kbdHost.addEventListener('pointerdown', e => {
       const k = e.target.closest('.key'); if (!k) return;
       press(k, 220);
       const t = k.querySelector('text');
-      const ch = k.dataset.code === 'Space' ? ' ' : (t && t.textContent.length === 1 ? t.textContent.toLowerCase() : '');
-      if (ch) echoText = (echoText + ch).slice(-36);
-      if (k.dataset.code === 'Backspace') echoText = echoText.slice(0, -1);
-      if (echo) echo.textContent = echoText;
+      if (k.dataset.code === 'Backspace') type('', true);
+      else if (k.dataset.code === 'Space') type(' ');
+      else if (t && t.textContent.length === 1) type(t.textContent.toLowerCase());
     });
     // a short ripple across the board the first time it scrolls into view
     if (!reduce) {
       const once = new IntersectionObserver(([e]) => {
         if (!e.isIntersecting) return; once.disconnect();
-        $$('.key', kbdHost).forEach(k => {
-          const b = k.querySelector('rect').getBBox();
-          setTimeout(() => press(k, 260), 40 + b.x * 45 + b.y * 30);
-        });
+        keyEls.forEach(k => setTimeout(() => press(k, 260), 40 + k.dataset.x * 45 + k.dataset.y * 30));
       }, { threshold: .5 });
       once.observe(kbdHost);
     }
@@ -231,67 +213,26 @@
     catch (e) { location.href = 'mailto:' + b.dataset.copy; }
     setTimeout(() => { if (status) status.textContent = ''; }, 3200);
   }));
-})();
 
-/* v2: area tabs, filters, split headlines */
-(() => {
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  // home: area explorer (hover on desktop, click/keys everywhere)
-  const tabs = $$('[data-area-tab]');
-  if (tabs.length) {
-    const show = (slug, focus) => {
-      tabs.forEach(t => { const on = t.dataset.areaTab === slug; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
-      $$('[data-area-panel]').forEach(p => { p.hidden = p.dataset.areaPanel !== slug; });
-    };
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => show(t.dataset.areaTab));
-      if (fine) t.addEventListener('pointerenter', () => show(t.dataset.areaTab));
-      t.addEventListener('keydown', e => {
-        const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
-        if (!d) return; e.preventDefault();
-        show(tabs[(i + d + tabs.length) % tabs.length].dataset.areaTab, true);
-      });
-    });
-  }
-
-  // work index: filter chips
+  /* ---------- work index: filter chips ---------- */
   const chips = $$('[data-filter]');
-  if (chips.length) {
-    chips.forEach(c => c.addEventListener('click', () => {
-      const f = c.dataset.filter;
-      chips.forEach(x => x.setAttribute('aria-pressed', x === c));
-      $$('[data-filtered] > [data-area]').forEach(el => { el.hidden = !(f === 'all' || el.dataset.area.split(' ').includes(f)); });
-    }));
-  }
+  chips.forEach(c => c.addEventListener('click', () => {
+    const f = c.dataset.filter;
+    chips.forEach(x => x.setAttribute('aria-pressed', x === c));
+    $$('[data-filtered] > [data-area]').forEach(el => { el.hidden = !(f === 'all' || el.dataset.area.split(' ').includes(f)); });
+  }));
 
-  // split headlines into letters that rise in
-  $$('[data-split]').forEach(h => {
-    const text = h.textContent; h.setAttribute('aria-label', text);
-    let i = 0;
-    h.innerHTML = text.split(/(\s+)/).map(w => /\s+/.test(w) ? w : `<span style="display:inline-block;white-space:nowrap" aria-hidden="true">${[...w].map(ch => `<span class="ch" style="--i:${i++}">${ch}</span>`).join('')}</span>`).join('');
-    requestAnimationFrame(() => requestAnimationFrame(() => h.classList.add('in')));
-  });
-})();
-
-/* v3: navigation, eFolio menus, version switcher, photo viewer */
-(() => {
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  // nav: solid once you scroll, tucks away on the way down, comes back on the way up
+  /* ---------- nav: solid once you scroll, hides on the way down, returns on the way up ---------- */
   const navEl = $('[data-nav]');
   if (navEl) {
     let last = scrollY, ticking = false;
     const update = () => {
       ticking = false;
-      const y = scrollY;
-      document.body.classList.toggle('is-scrolled', y > 8);
-      const open = navEl.querySelector('.nav__item.is-open') || document.body.classList.contains('mnav-open');
-      if (!open) document.body.classList.toggle('nav-hidden', y > 320 && y > last + 2);
-      if (y < last - 2) document.body.classList.remove('nav-hidden');
+      const y = scrollY, b = document.body.classList;
+      b.toggle('is-scrolled', y > 8);
+      const open = navEl.querySelector('.nav__item.is-open') || b.contains('mnav-open');
+      if (!open) b.toggle('nav-hidden', y > 320 && y > last + 2);
+      if (y < last - 2) b.remove('nav-hidden');
       last = y;
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
@@ -299,46 +240,46 @@
 
     // dropdowns: hover on desktop, the caret button for keyboards and touch
     const items = $$('.nav__item.has-panel', navEl);
-    const close = except => items.forEach(it => { if (it !== except) { it.classList.remove('is-open'); $('.nav__caret', it).setAttribute('aria-expanded', 'false'); } });
+    const setOpen = (it, on) => { it.classList.toggle('is-open', on); $('.nav__caret', it).setAttribute('aria-expanded', on); };
+    const closeAll = except => items.forEach(it => it !== except && setOpen(it, false));
     items.forEach(it => {
-      const btn = $('.nav__caret', it);
       let t;
-      btn.addEventListener('click', e => { e.stopPropagation(); const on = !it.classList.contains('is-open'); close(it); it.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', on); });
+      $('.nav__caret', it).addEventListener('click', e => { e.stopPropagation(); const on = !it.classList.contains('is-open'); closeAll(it); setOpen(it, on); });
       if (fine) {
-        it.addEventListener('pointerenter', () => { clearTimeout(t); close(it); it.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); });
-        it.addEventListener('pointerleave', () => { t = setTimeout(() => { it.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }, 160); });
+        it.addEventListener('pointerenter', () => { clearTimeout(t); closeAll(it); setOpen(it, true); });
+        it.addEventListener('pointerleave', () => { t = setTimeout(() => setOpen(it, false), 160); });
       }
-      it.addEventListener('focusout', e => { if (!it.contains(e.relatedTarget)) { it.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); } });
+      it.addEventListener('focusout', e => { if (!it.contains(e.relatedTarget)) setOpen(it, false); });
     });
-    document.addEventListener('click', e => { if (!e.target.closest('.nav__item')) close(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); closeM(); } });
+    document.addEventListener('click', e => { if (!e.target.closest('.nav__item')) closeAll(); });
 
     // phone menu
     const burger = $('.nav__burger'), m = $('#mnav');
     const closeM = () => { if (!m || m.hidden) return; m.hidden = true; burger.setAttribute('aria-expanded', 'false'); document.body.classList.remove('mnav-open'); };
     if (burger && m) {
-      burger.addEventListener('click', () => {
-        const on = m.hidden; m.hidden = !on; burger.setAttribute('aria-expanded', on); document.body.classList.toggle('mnav-open', on);
-      });
+      burger.addEventListener('click', () => { const on = m.hidden; m.hidden = !on; burger.setAttribute('aria-expanded', on); document.body.classList.toggle('mnav-open', on); });
       $$('a', m).forEach(a => a.addEventListener('click', closeM));
     }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAll(); closeM(); } });
   }
 
-  // eFolio menu bar: one dropdown open at a time, close on outside click
+  /* ---------- class pages: the dark menu bar ---------- */
   const groups = $$('.ebar__grp');
   groups.forEach(g => g.addEventListener('toggle', () => { if (g.open) groups.forEach(o => o !== g && (o.open = false)); }));
-  document.addEventListener('click', e => { if (!e.target.closest('.ebar__grp')) groups.forEach(g => (g.open = false)); });
+  if (groups.length) document.addEventListener('click', e => { if (!e.target.closest('.ebar__grp')) groups.forEach(g => (g.open = false)); });
   const cur = $('.ebar__links [aria-current="page"]');
   if (cur && !cur.closest('details')) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
 
-  // version switcher (backplate designs)
+  /* ---------- version switcher (backplate designs) ---------- */
   $$('[data-switch]').forEach(sw => {
     const tabs = $$('[data-switch-tab]', sw), panels = $$('[data-switch-panel]', sw);
-    const show = i => { tabs.forEach((t, j) => t.setAttribute('aria-selected', i === j)); panels.forEach((p, j) => { p.hidden = i !== j; }); };
-    tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+    tabs.forEach((t, i) => t.addEventListener('click', () => {
+      tabs.forEach((x, j) => x.setAttribute('aria-selected', i === j));
+      panels.forEach((p, j) => { p.hidden = i !== j; });
+    }));
   });
 
-  // photo viewer for the build log: click a step photo to see it large, arrows to move through the build
+  /* ---------- build log: click a step photo to see it large, arrows to move through the build ---------- */
   const shots = $$('.step__img img');
   if (shots.length) {
     const box = document.createElement('div');
@@ -347,14 +288,29 @@
     document.body.appendChild(box);
     const img = $('img', box), cap = $('figcaption', box);
     let i = 0;
-    const show = k => { i = (k + shots.length) % shots.length; const s = shots[i]; img.src = s.dataset.full || s.src; img.alt = s.alt; const st = s.closest('.step'); cap.textContent = `${$('.step__n', st).textContent} · ${$('h4', st).textContent}. ${$('p', st).textContent}`; };
+    const show = k => {
+      i = (k + shots.length) % shots.length;
+      const s = shots[i], st = s.closest('.step');
+      img.src = s.dataset.full || s.src; img.alt = s.alt;
+      cap.textContent = `${$('.step__n', st).textContent} · ${$('h4', st).textContent}. ${$('p', st).textContent}`;
+    };
     const open = k => { show(k); box.hidden = false; document.body.classList.add('lb-open'); $('.lb__x', box).focus(); };
-    const shut = () => { box.hidden = true; document.body.classList.remove('lb-open'); shots[i].focus?.(); };
-    shots.forEach((s, k) => { s.tabIndex = 0; s.setAttribute('role', 'button'); s.addEventListener('click', () => open(k)); s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(k); } }); s.closest('figure').dataset.cursor = 'View'; });
+    const shut = () => { box.hidden = true; document.body.classList.remove('lb-open'); shots[i].focus(); };
+    shots.forEach((s, k) => {
+      s.tabIndex = 0; s.setAttribute('role', 'button');
+      s.addEventListener('click', () => open(k));
+      s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(k); } });
+      s.closest('figure').dataset.cursor = 'View';
+    });
     $('.lb__x', box).addEventListener('click', shut);
     $('.lb__p', box).addEventListener('click', () => show(i - 1));
     $('.lb__n', box).addEventListener('click', () => show(i + 1));
     box.addEventListener('click', e => { if (e.target === box) shut(); });
-    document.addEventListener('keydown', e => { if (box.hidden) return; if (e.key === 'Escape') shut(); if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+    document.addEventListener('keydown', e => {
+      if (box.hidden) return;
+      if (e.key === 'Escape') shut();
+      if (e.key === 'ArrowLeft') show(i - 1);
+      if (e.key === 'ArrowRight') show(i + 1);
+    });
   }
 })();

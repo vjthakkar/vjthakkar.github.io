@@ -11,7 +11,7 @@
 <meta property="og:image" content="assets/img/og.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img2/headshot-cut.webp" as="image">
+<link rel="preload" href="assets/img2/headshot-hero.webp" as="image">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -24,30 +24,15 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="top" aria-labelledby="hero-name">
-  <div class="hero__mark" data-lens aria-hidden="true">
-    <svg class="mark" viewBox="0 0 300.674 110" role="presentation">
-      <defs>
-        <g id="vir-mark">
-<!--MARK-->
-        </g>
-        <radialGradient id="lens-grad">
-          <stop offset="0" stop-color="#fff"/>
-          <stop offset=".55" stop-color="#fff" stop-opacity=".85"/>
-          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-        </radialGradient>
-        <mask id="lens" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="150">
-          <rect x="-20" y="-20" width="340" height="150" fill="#000"/>
-          <circle class="lens-dot" cx="150" cy="55" r="34" fill="url(#lens-grad)"/>
-          <rect class="lens-flood" x="-20" y="-20" width="340" height="150" fill="#fff" opacity="0"/>
-        </mask>
-        <filter id="glow" x="-20%" y="-40%" width="140%" height="180%">
-          <feGaussianBlur stdDeviation="2.2" result="b"/>
-          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-      </defs>
-      <use href="#vir-mark" class="mark__cut"/>
-      <g mask="url(#lens)"><use href="#vir-mark" class="mark__lit" filter="url(#glow)"/></g>
-    </svg>
+  <!-- The VIR mark: two static images (outline and pale orange fill). The light under the pointer is
+       a small round window onto the fill; the window and the image inside it move by transform,
+       so nothing is ever repainted. -->
+  <div class="hero__mark" aria-hidden="true">
+    <div class="mark">
+      <img class="mark__line" src="assets/mark-line.svg" alt="" width="1900" height="695">
+      <img class="mark__fill" src="assets/mark-lit.svg" alt="" width="1900" height="695">
+      <div class="mark__spot"><img src="assets/mark-lit.svg" alt="" width="1900" height="695"></div>
+    </div>
   </div>
 
   <div class="hero__grid">
@@ -68,7 +53,7 @@
       </dl>
     </div>
     <figure class="hero__photo">
-      <img src="assets/img2/headshot-cut.webp" alt="Vir Thakkar in a navy suit and glasses, smiling" width="732" height="1100" fetchpriority="high">
+      <img src="assets/img2/headshot-hero.webp" alt="Vir Thakkar in a navy suit and glasses, smiling" width="732" height="1100" fetchpriority="high">
     </figure>
   </div>
 </section>
@@ -184,7 +169,7 @@
 </section>
 
 <!-- ============ MUSIC ============ -->
-<section class="music" id="music" aria-labelledby="music-title">
+<section class="music" id="music" data-live aria-labelledby="music-title">
   <div class="music__marquee" aria-hidden="true"><div><span>On air</span><span>On air</span><span>On air</span><span>On air</span><span>On air</span><span>On air</span></div></div>
   <div class="music__grid">
     <div class="music__photos">

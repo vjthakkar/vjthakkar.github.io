@@ -54,7 +54,7 @@ export const projects = [
       { type: 'text', h: 'Why a keyboard', p: [
         'I’ve been into mechanical keyboards for about six years and have built plenty of them. I had never made a case or soldered a PCB, so for my final design project this fall I did both.',
         'I started from the open-source Bakeneko65 files instead of drawing a case from nothing. That let me spend my time on the parts that make it mine, the backplate most of all.'] },
-      { type: 'html', html: '</div><section class="scene scene--dark scene--kbd cs-kbd"><div class="kbd" data-kbd aria-hidden="true"></div><p class="kbd__hint"><span class="hint-fine">Type something. The board follows your keys.</span><span class="hint-touch">Tap the keys.</span> <span class="kbd__echo" aria-hidden="true"></span></p></section><div class="cs-body">' },
+      { type: 'html', html: '</div><section class="scene scene--dark scene--kbd cs-kbd" data-live><div class="kbd" data-kbd aria-hidden="true"></div><p class="kbd__hint"><span class="hint-fine">Type something. The board follows your keys.</span><span class="hint-touch">Tap the keys.</span> <span class="kbd__echo" aria-hidden="true"></span></p></section><div class="cs-body">' },
       { type: 'viewer', models: [
         { src: 'models/kb-case-flexy.glb', label: 'Case, the flexier revision', mat: 'pla' },
         { src: 'models/kb-case.glb', label: 'Case, the earlier revision', mat: 'pla' },

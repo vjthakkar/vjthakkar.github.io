@@ -18,7 +18,6 @@ const fusionPath = join(here, 'content', 'fusion.json');
 const fusion = existsSync(fusionPath) ? JSON.parse(readFileSync(fusionPath, 'utf8')) : null;
 const efolios = [engr2, engr110];
 
-const markPaths = read('mark-paths.svg').trim().replace(/<path /g, '<path pathLength="1" ');
 const markSolid = read('mark-paths.svg').trim();
 const YEAR = new Date().getFullYear();
 
@@ -341,8 +340,6 @@ const workItems = [
   let home = read('index.html')
     .replace('<!--NAV-->', nav(R))
     .replace('<!--FOOTER-->', footer(R))
-    .replace('<g id="vir-mark">', '<g id="vir-mark" fill-rule="evenodd">')
-    .replace('<!--MARK-->', markPaths)
     .replace('<!--LOGOS-->', logos)
     .replace('<!--EXP-LIST-->', expList)
     .replace('<!--IDEA-VIEWER-->', ideaViewer);
@@ -356,6 +353,11 @@ for (const [from, to] of Object.entries(moved)) {
   writeFileSync(join(site, from), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0; url=${R}${to}"><link rel="canonical" href="${R}${to}"></head><body><p>This page moved to <a href="${R}${to}">${R}${to}</a>.</p></body></html>`);
 }
 
+// the hero's VIR mark is drawn from two static images, so the browser rasterizes it once:
+// a faint outline, and a pale orange fill (orange at 28% over the page color, pre-mixed)
+const markSvg = attrs => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300.674 110"><g fill-rule="evenodd" ${attrs}>${markSolid}</g></svg>`;
+writeFileSync(join(site, 'assets', 'mark-line.svg'), markSvg('fill="none" stroke="#0D1B2A" stroke-opacity=".07" stroke-width=".24"'));
+writeFileSync(join(site, 'assets', 'mark-lit.svg'), markSvg('fill="#F7C7B1"'));
 writeFileSync(join(site, 'assets', 'favicon.svg'),
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 312.674 122"><style>g{fill:#0D1B2A}@media (prefers-color-scheme:dark){g{fill:#F4F1EA}}</style><g fill-rule="evenodd">${markSolid}</g></svg>`);
 writeFileSync(join(site, '404.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not found · Vir Thakkar</title><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"></head><body class="case"><main class="cs-hero" style="min-height:80vh;align-content:center"><h1 class="cs-title">Off air</h1><p class="cs-lede">That page doesn’t exist. The rest of the site does.</p><div><a class="btn btn--solid" href="/">Back to the home page</a></div></main></body></html>`);
