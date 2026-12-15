@@ -268,6 +268,7 @@ const SCENES = {
   jargonaut: strip('jargonaut', 6, ['#000000', '#000000']),
   volti: strip('volti', 5, ['#0b0f14', '#000000']),
   'keyboard-build': strip('kbbuild', 10, ['#f4f1ea', '#d9d2c6']),
+  'sound-design': strip('sound', 4, ['#1e1e1e', '#000000']),
 }
 
 // ---------- loop
