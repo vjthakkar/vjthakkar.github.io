@@ -118,14 +118,15 @@ import '../styles/global.scss'
       class="site-intro js-intro"
       style="opacity: 1; position: fixed; top: 0; left: 0; z-index: 50; width: 100%; height: 100%; background: #F40C3F;"
     >
-      <div class="sb-logo js-logo" aria-hidden="true">
-        <div class="sb__rot">
-          <div class="sb__arm" style="left:41.489%;top:92.553%;transform:rotate(180.00deg)"><i class="sb__bar js-logo-line-v" style="--l:91.00;--c:4.5"></i></div>
-          <div class="sb__arm" style="left:41.489%;top:92.553%;transform:rotate(138.58deg)"><i class="sb__bar js-logo-line-h" style="--l:45.34;--c:0"></i></div>
-          <div class="sb__arm" style="left:58.511%;top:5.319%;transform:rotate(0.00deg)"><i class="sb__bar js-logo-line-v" style="--l:91.00;--c:4.5"></i></div>
-          <div class="sb__arm" style="left:58.511%;top:5.319%;transform:rotate(-41.42deg)"><i class="sb__bar js-logo-line-h" style="--l:45.34;--c:0"></i></div>
-        </div>
-      </div>
+      <!-- The header logo's two mitred paths. Ends are extended by half the
+           stroke and drawn with butt caps, so they match its square caps
+           without leaving a dot when the dash is hidden. -->
+      <svg class="sb-logo js-logo" viewBox="13 13 94 94" aria-hidden="true">
+        <g transform="rotate(22.5 60 59)">
+          <path class="sb__stroke js-logo-line" d="M19.02 62.63 52 100V13.5" />
+          <path class="sb__stroke js-logo-line" d="M68 104.5V18l32.98 37.37" />
+        </g>
+      </svg>
 
       <div class="site-intro__border site-intro__border--top js-border-top">
       </div>
@@ -390,8 +391,7 @@ import '../styles/global.scss'
         const wrapper: HTMLElement = document.querySelector('.js-site-wrapper')
         const intro: HTMLElement = document.querySelector('.js-intro')
         const mount: HTMLElement = document.querySelector('.js-mount')
-        const logoLinesV: NodeList = intro.querySelectorAll('.js-logo-line-v')
-        const logoLinesH: NodeList = intro.querySelectorAll('.js-logo-line-h')
+        const logoLines: NodeList = intro.querySelectorAll('.js-logo-line')
         const borderTop: HTMLElement = intro.querySelector('.js-border-top')
         const borderLeft: HTMLElement = intro.querySelector('.js-border-left')
         const borderRight: HTMLElement = intro.querySelector('.js-border-right')
@@ -407,59 +407,30 @@ import '../styles/global.scss'
           background: 'transparent',
         })
 
+        // Draw each stroke in, then draw it out through its far end.
         tl.fromTo(
-          logoLinesV,
+          logoLines,
           {
-            scaleY: 0,
+            strokeDashoffset: 137,
           },
           {
-            scaleY: 1,
-            duration: 1,
+            strokeDashoffset: 0,
+            duration: 1.3,
             ease: 'power4.inOut',
             stagger: 0.15,
           },
           0
         )
 
-        tl.fromTo(
-          logoLinesH,
-          {
-            scaleY: 0,
-          },
-          {
-            scaleY: 1,
-            duration: 0.4,
-            ease: 'power4.inOut',
-            stagger: 0,
-          },
-          1
-        )
-
-        // Like his: once drawn, each stroke retracts toward its far end.
-        tl.set([...logoLinesV, ...logoLinesH], {
-          transformOrigin: '50% 100%',
-        })
-
         tl.to(
-          logoLinesV,
+          logoLines,
           {
-            scaleY: 0,
+            strokeDashoffset: -137,
             duration: 1,
             ease: 'power4.in',
             stagger: 0.1,
           },
           2
-        )
-
-        tl.to(
-          logoLinesH,
-          {
-            scaleY: 0,
-            duration: 0.5,
-            ease: 'power4.in',
-            stagger: 0.1,
-          },
-          2.1
         )
 
         tl.from(
@@ -581,37 +552,16 @@ import '../styles/global.scss'
           height: 1.875rem;
         }
 
-        container-type: size;
-
-        .sb__rot {
-          position: absolute;
-          inset: 0;
-
-          transform: rotate(22.5deg);
-          transform-origin: 50% 48.936%;
-        }
-
-        .sb__arm {
-          position: absolute;
-
-          width: 0;
-          height: 0;
-        }
-
-        // One viewBox unit is 100cqw / 94; strokes are 9 units wide.
-        .sb__bar {
-          position: absolute;
-          top: calc(var(--c) * -100cqw / 94);
-          left: calc(-4.5 * 100cqw / 94);
-
-          display: block;
-          width: calc(9 * 100cqw / 94);
-          height: calc(var(--l) * 100cqw / 94);
-
-          background: color(secondary);
-
-          transform: scaleY(0);
-          transform-origin: 50% 0;
+        .sb__stroke {
+          fill: none;
+          stroke: color(secondary);
+          stroke-width: 9;
+          stroke-linecap: butt;
+          stroke-linejoin: miter;
+          // Both strokes are 136.34 units long.
+          stroke-dasharray: 137 137;
+          stroke-dashoffset: 137;
+          shape-rendering: geometricPrecision;
         }
       }
 
