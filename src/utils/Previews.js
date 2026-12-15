@@ -235,15 +235,12 @@ async function epoguard() {
   })
   tex.needsUpdate = true
   const aspect = video.videoWidth / video.videoHeight
-  const h = 2.2
-  const w = h * aspect
+  // Cover the card (the camera sees about 5.47 x 3.22 units).
+  const w = Math.max(5.47, 3.22 * aspect) * 1.04
+  const h = w / aspect
   const group = new THREE.Group()
-  const frame = new THREE.Mesh(new RoundedBoxGeometry(w + 0.14, h + 0.14, 0.1, 4, 0.06), mat(0x1d1d22, { clearcoat: 0.6 }))
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex }))
-  screen.position.z = 0.051
-  const screenGroup = new THREE.Group()
-  screenGroup.add(frame, screen)
-  group.add(screenGroup)
+  group.add(screen)
   return {
     object: group,
     update() {
@@ -253,12 +250,12 @@ async function epoguard() {
       video.pause()
     },
     bg: ['#ffffff', '#ffd4cf'],
-    sway: 0.25,
+    sway: 0,
   }
 }
 
 // KSCU: a browser window scrolling through real kscu.org captures, in KSCU's paper and ink.
-async function browserWindow(sources, { fullBleed = false, stickyTop = 0 } = {}) {
+async function browserWindow(sources, { fullBleed = false, stickyTop = 0, cover = false, smooth = false } = {}) {
   const imgs = await Promise.all(sources.map(loadImage))
   const shotW = imgs[0].width
   const shotH = imgs[0].height
@@ -288,16 +285,17 @@ async function browserWindow(sources, { fullBleed = false, stickyTop = 0 } = {})
   draw(0)
 
   const group = new THREE.Group()
-  if (fullBleed) {
+  if (fullBleed || cover) {
     // Fit the card height (the camera sees about 5.47 x 3.22 units); the page is white at the sides.
-    const fw = 5.1
+    // With cover, the capture fills the whole card instead.
+    const fw = cover ? Math.max(5.47, (3.22 * shotW) / shotH) * 1.04 : 5.1
     const screen = new THREE.Mesh(new THREE.PlaneGeometry(fw, (fw * shotH) / shotW), new THREE.MeshBasicMaterial({ map: tex }))
     group.add(screen)
   }
   const w = 3.3
   const h = (w * shotH) / shotW
   const bar = 0.18
-  if (!fullBleed) {
+  if (!fullBleed && !cover) {
     const frame = new THREE.Mesh(new RoundedBoxGeometry(w + 0.1, h + bar + 0.1, 0.08, 4, 0.05), mat(0x111111, { clearcoat: 0.6 }))
     frame.position.y = bar / 2
     const screen = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex }))
@@ -316,6 +314,13 @@ async function browserWindow(sources, { fullBleed = false, stickyTop = 0 } = {})
   return {
     group,
     update(t) {
+      if (smooth) {
+        // One long, eased scroll down and back up, about two seconds per screen.
+        const c = (t / (stops * 2 * 2)) % 1
+        const p = c < 0.5 ? c * 2 : 2 - c * 2
+        draw(((1 - Math.cos(p * Math.PI)) / 2) * span)
+        return
+      }
       const cycle = (t * 0.12) % 1
       const steps = stops * 2
       const k = Math.floor(cycle * steps)
@@ -328,8 +333,15 @@ async function browserWindow(sources, { fullBleed = false, stickyTop = 0 } = {})
 }
 
 async function kscuPage(sources) {
-  const win = await browserWindow(sources)
-  return { object: win.group, update: win.update, bg: ['#f3efe9', '#d8d0c4'], sway: 0.22 }
+  const win = await browserWindow(sources, { cover: true, smooth: true })
+  return { object: win.group, update: win.update, bg: ['#f3efe9', '#d8d0c4'], sway: 0 }
+}
+
+// A capture or photo strip that fills the card and scrolls through it.
+const strip = (name, count, bg) => async () => {
+  const files = Array.from({ length: count }, (_, i) => `/previews/${name}-${i + 1}.jpg`)
+  const win = await browserWindow(files, { cover: true, smooth: true })
+  return { object: win.group, update: win.update, bg, sway: 0 }
 }
 
 const kscuHome = () => kscuPage(['/previews/kscu-home-1.jpg', '/previews/kscu-home-2.jpg', '/previews/kscu-home-3.jpg'])
@@ -388,96 +400,6 @@ async function condeNast() {
   return { object: win.group, update: win.update, bg: ['#ffffff', '#ffffff'], sway: 0 }
 }
 
-// Sony Music: a spinning record with the logo, in black and white.
-function grooves() {
-  const c = document.createElement('canvas')
-  c.width = c.height = 512
-  const ctx = c.getContext('2d')
-  ctx.fillStyle = '#111'
-  ctx.fillRect(0, 0, 512, 512)
-  for (let r = 100; r < 250; r += 3) {
-    ctx.strokeStyle = r % 2 ? '#1c1c1c' : '#0a0a0a'
-    ctx.beginPath()
-    ctx.arc(256, 256, r, 0, TAU)
-    ctx.stroke()
-  }
-  const g = ctx.createRadialGradient(256, 256, 0, 256, 256, 90)
-  g.addColorStop(0, '#ffffff')
-  g.addColorStop(1, '#9a9a9a')
-  ctx.fillStyle = g
-  ctx.beginPath()
-  ctx.arc(256, 256, 90, 0, TAU)
-  ctx.fill()
-  ctx.fillStyle = '#111'
-  ctx.beginPath()
-  ctx.arc(256, 256, 8, 0, TAU)
-  ctx.fill()
-  // a light streak so the spin reads
-  ctx.strokeStyle = 'rgba(255,255,255,.12)'
-  ctx.lineWidth = 30
-  ctx.beginPath()
-  ctx.arc(256, 256, 180, -0.4, 0.1)
-  ctx.stroke()
-  const tex = new THREE.CanvasTexture(c)
-  tex.colorSpace = THREE.SRGBColorSpace
-  return tex
-}
-
-async function sonyMusic() {
-  const group = new THREE.Group()
-  const record = new THREE.Mesh(
-    new THREE.CylinderGeometry(1.15, 1.15, 0.04, 96),
-    [mat(0x111111), new THREE.MeshBasicMaterial({ map: grooves() }), new THREE.MeshBasicMaterial({ map: grooves() })]
-  )
-  record.rotation.x = Math.PI / 2
-  const tilt = new THREE.Group()
-  tilt.add(record)
-  tilt.rotation.x = -0.35
-  tilt.position.y = 0.2
-  group.add(tilt)
-  const logo = await plate(wordmark('Sony Music', '#ffffff'), { width: 1.9, color: 0x000000, pad: 0.12 })
-  logo.position.set(0, -0.92, 0.6)
-  group.add(logo)
-  return {
-    object: group,
-    update(t) {
-      record.rotation.y = -t * 2.5
-    },
-    bg: ['#3a3a3a', '#000000'],
-    sway: 0.3,
-  }
-}
-
-// Alcove: the logo with warm neutral shapes orbiting it.
-async function alcove() {
-  const group = new THREE.Group()
-  const logo = await plate(wordmark('Alcove', '#1a1a1a'), { width: 1.5, color: 0xf6f1e9, pad: 0.2 })
-  group.add(logo)
-  const shapes = [
-    [new RoundedBoxGeometry(0.42, 0.42, 0.42, 3, 0.06), 0xc8a27a],
-    [new THREE.SphereGeometry(0.24, 32, 24), 0x2b2b2b],
-    [new THREE.ConeGeometry(0.24, 0.46, 32), 0xb5654a],
-    [new THREE.TorusGeometry(0.2, 0.08, 16, 48), 0xe8dccb],
-    [new THREE.CylinderGeometry(0.18, 0.18, 0.42, 32), 0x7d8b74],
-  ].map(([geo, c]) => {
-    const m = new THREE.Mesh(geo, mat(c))
-    group.add(m)
-    return m
-  })
-  return {
-    object: group,
-    update(t) {
-      shapes.forEach((m, i) => {
-        const a = t * 0.6 + (i / shapes.length) * TAU
-        m.position.set(Math.cos(a) * 2.2, Math.sin(a * 2) * 0.35, Math.sin(a) * 0.9 - 0.7)
-        m.rotation.set(t + i, t * 0.7 + i, 0)
-      })
-    },
-    bg: ['#faf6ef', '#e2d6c4'],
-    sway: 0.3,
-  }
-}
-
 // SCU Gaming & Esports: a turning carousel of the club's event posters, on Santa Clara red.
 async function scuEsports() {
   const files = [1, 2, 3, 4, 5, 6, 7].map((n) => `/previews/scu-poster-${n}.jpg`)
@@ -520,9 +442,12 @@ const SCENES = {
   ideaforge,
   hit95,
   'conde-nast': condeNast,
-  'sony-music': sonyMusic,
-  alcove,
+  'sony-music': strip('sony', 4, ['#ffffff', '#e6e2dc']),
+  alcove: strip('alcove', 11, ['#faf6ef', '#e2d6c4']),
   'scu-esports': scuEsports,
+  drums: strip('drums', 9, ['#111111', '#000000']),
+  jargonaut: strip('jargonaut', 2, ['#111111', '#000000']),
+  volti: strip('volti', 3, ['#0b0f14', '#000000']),
 }
 
 // ---------- loop
