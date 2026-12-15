@@ -3,13 +3,10 @@
 // into that card's 2D canvas, so twenty cards cost one GL context.
 // The loop runs only while at least one card is in view.
 import * as THREE from 'three'
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
 const W = 1082 / 2
 const H = 636 / 2
-const INK = 0x160000
 const TAU = Math.PI * 2
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -17,9 +14,6 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
 let renderer = null
 let envMap = null
 const cards = new Map()
-const loader = new GLTFLoader()
-const textureCache = new Map()
-const modelCache = new Map()
 let raf = 0
 let last = 0
 
@@ -91,127 +85,7 @@ function tint(source, color) {
   return tex
 }
 
-function loadModel(src) {
-  if (!modelCache.has(src)) {
-    modelCache.set(src, new Promise((resolve, reject) => loader.load(src, (g) => resolve(g.scene), undefined, reject)))
-  }
-  return modelCache.get(src).then((s) => s.clone(true))
-}
-
 // ---------- scenes. Each returns { object, update(t), bg: [top, bottom], sway }
-
-// A text-only wordmark in the site's display face, drawn to a canvas.
-// Bigger Display has no É, so the accent is drawn on top in Editorial New, as on the page.
-async function wordmark(text, ink = '#000000') {
-  await Promise.all([document.fonts.load('700 200px "Bigger Display"'), document.fonts.load('400 120px "Editorial New"')])
-  const size = 200
-  const font = `700 ${size}px "Bigger Display"`
-  const plain = text.toUpperCase().replace(/É/g, 'E')
-  const m = document.createElement('canvas').getContext('2d')
-  m.font = font
-  const width = Math.ceil(m.measureText(plain).width) + 20
-  const c = document.createElement('canvas')
-  c.width = width
-  c.height = Math.round(size * 1.3)
-  const ctx = c.getContext('2d')
-  ctx.font = font
-  ctx.fillStyle = ink
-  ctx.textBaseline = 'alphabetic'
-  const base = Math.round(size * 1.2)
-  ctx.fillText(plain, 10, base)
-  const at = text.toUpperCase().indexOf('É')
-  if (at >= 0) {
-    const x = 10 + ctx.measureText(plain.slice(0, at)).width + ctx.measureText('E').width * 0.55
-    ctx.font = `400 ${size * 0.75}px "Editorial New"`
-    ctx.textAlign = 'center'
-    ctx.fillText('\u00B4', x, base - size * 0.36)
-  }
-  return c
-}
-
-// A clean logo plate: a rounded card (or coin) with the logo on its front face only.
-async function plate(src, { width = 2.4, color = 0xffffff, tint: tintColor = null, pad = 0.22, depth = 0.12, coin = false } = {}) {
-  const img = typeof src === 'string' ? await loadImage(src) : await src
-  const tex = tint(img, tintColor)
-  const aspect = img.width / img.height
-  const w = Math.min(width, 1.7 * aspect)
-  const h = w / aspect
-  const group = new THREE.Group()
-  const body = mat(color, { roughness: 0.35, clearcoat: 0.8 })
-  let front
-  if (coin) {
-    const r = Math.max(w, h) / 2 + pad
-    const disc = new THREE.Mesh(new THREE.CylinderGeometry(r, r, depth, 96), body)
-    disc.rotation.x = Math.PI / 2
-    group.add(disc)
-    front = depth / 2
-  } else {
-    const pw = w + pad * 2
-    const ph = h + pad * 2
-    group.add(new THREE.Mesh(new RoundedBoxGeometry(pw, ph, depth, 6, Math.min(0.14, ph / 4)), body))
-    front = depth / 2
-  }
-  const decal = new THREE.Mesh(
-    new THREE.PlaneGeometry(w, h),
-    new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })
-  )
-  decal.position.z = front + 0.002
-  group.add(decal)
-  return group
-}
-
-// Bombayneko65: Vir's case and plate CAD with a rainbow keycap set that ripples.
-const ROWS = [
-  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1],
-  [1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5, 1],
-  [1.75, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.25, 1],
-  [2.25, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.75, 1, 1],
-  [1.25, 1.25, 1.25, 6.25, 1, 1, 1, 1, 1, 1],
-]
-const U = 19.05
-
-async function keyboard() {
-  const [kcase, plate] = await Promise.all([
-    loadModel('/previews/kbx-case.json'),
-    loadModel('/previews/kbx-plate.json'),
-  ])
-  kcase.traverse((o) => o.isMesh && (o.material = mat(0x1f1a2e, { metalness: 0.3 })))
-  plate.traverse((o) => o.isMesh && (o.material = mat(0x9aa0aa, { metalness: 0.85 })))
-
-  const keys = []
-  ROWS.forEach((row, r) => {
-    let x = -8 * U
-    row.forEach((w) => {
-      keys.push({ x: x + (w * U) / 2, z: (r - 2) * U, w })
-      x += w * U
-    })
-  })
-  const caps = new THREE.InstancedMesh(new RoundedBoxGeometry(1, 9, 1, 2, 0.12), mat(0xffffff, { roughness: 0.5 }), keys.length)
-  const colour = new THREE.Color()
-  keys.forEach((k, i) => {
-    const t = (k.x + 8 * U) / (16 * U)
-    caps.setColorAt(i, colour.setHSL(0.95 - t * 0.55, 0.95, 0.52))
-  })
-  const dummy = new THREE.Object3D()
-  const place = (time) => {
-    keys.forEach((k, i) => {
-      const press = Math.max(0, Math.sin(time * 3 - k.x * 0.025 - k.z * 0.01)) ** 6
-      dummy.position.set(k.x, 35 - press * 4, k.z)
-      dummy.scale.set(k.w * U - 1.6, 1, U - 1.6)
-      dummy.updateMatrix()
-      caps.setMatrixAt(i, dummy.matrix)
-    })
-    caps.instanceMatrix.needsUpdate = true
-  }
-  place(0)
-
-  const group = new THREE.Group()
-  group.add(kcase, plate, caps)
-  const tilted = new THREE.Group()
-  tilted.add(fit(group, 3.7))
-  tilted.rotation.x = 0.7
-  return { object: tilted, update: place, bg: ['#ffb199', '#6a5cff'], sway: 0.5 }
-}
 
 // ePoGuard: the edge-AI camera beside ePoultry's chicken logo, in ePoultry red and white.
 async function epoguard() {
@@ -254,13 +128,13 @@ async function epoguard() {
   }
 }
 
-// KSCU: a browser window scrolling through real kscu.org captures, in KSCU's paper and ink.
-async function browserWindow(sources, { fullBleed = false, stickyTop = 0, cover = false, smooth = false } = {}) {
+// A stack of captures or photos that fills the card and scrolls through it,
+// one eased pass down and back up, about two seconds per image.
+async function scroller(sources) {
   const imgs = await Promise.all(sources.map(loadImage))
   const shotW = imgs[0].width
   const shotH = imgs[0].height
-  // A sticky header repeats in every capture: keep the first one pinned and crop the rest.
-  const total = imgs.reduce((s, i, k) => s + i.height - (k ? stickyTop : 0), 0)
+  const total = imgs.reduce((s, i) => s + i.height, 0)
   const canvas = document.createElement('canvas')
   canvas.width = shotW
   canvas.height = shotH
@@ -270,66 +144,41 @@ async function browserWindow(sources, { fullBleed = false, stickyTop = 0, cover 
   tex.anisotropy = 4
 
   const draw = (offset) => {
-    ctx.fillStyle = '#ece8e3'
-    ctx.fillRect(0, 0, shotW, shotH)
     let y = -offset
-    imgs.forEach((img, k) => {
-      const cut = k ? stickyTop : 0
-      const h = img.height - cut
-      if (y + h > 0 && y < shotH) ctx.drawImage(img, 0, cut, img.width, h, 0, y, img.width, h)
-      y += h
-    })
-    if (stickyTop) ctx.drawImage(imgs[0], 0, 0, shotW, stickyTop, 0, 0, shotW, stickyTop)
+    for (const img of imgs) {
+      if (y + img.height > 0 && y < shotH) ctx.drawImage(img, 0, y)
+      y += img.height
+    }
     tex.needsUpdate = true
   }
   draw(0)
 
-  const group = new THREE.Group()
-  if (fullBleed || cover) {
-    // Fit the card height (the camera sees about 5.47 x 3.22 units); the page is white at the sides.
-    // With cover, the capture fills the whole card instead.
-    const fw = cover ? Math.max(5.47, (3.22 * shotW) / shotH) * 1.04 : 5.1
-    const screen = new THREE.Mesh(new THREE.PlaneGeometry(fw, (fw * shotH) / shotW), new THREE.MeshBasicMaterial({ map: tex }))
-    group.add(screen)
-  }
+  // Cover the card (the camera sees about 5.47 x 3.22 units), with a little bleed.
+  const fw = Math.max(5.47, (3.22 * shotW) / shotH) * 1.04
+  const object = new THREE.Mesh(new THREE.PlaneGeometry(fw, (fw * shotH) / shotW), new THREE.MeshBasicMaterial({ map: tex }))
 
-  // Scroll down the page, pause at each screen, then return to the top.
   const span = total - shotH
-  const stops = sources.length
+  const period = sources.length * 4
+  let last = -1
   return {
-    group,
+    object,
     update(t) {
-      if (smooth) {
-        // One long, eased scroll down and back up, about two seconds per screen.
-        const c = (t / (stops * 2 * 2)) % 1
-        const p = c < 0.5 ? c * 2 : 2 - c * 2
-        draw(((1 - Math.cos(p * Math.PI)) / 2) * span)
-        return
-      }
-      const cycle = (t * 0.12) % 1
-      const steps = stops * 2
-      const k = Math.floor(cycle * steps)
-      const f = cycle * steps - k
-      const ease = f < 0.5 ? 0 : (1 - Math.cos((f - 0.5) * 2 * Math.PI)) / 2
-      const down = k < stops ? (k + ease) / stops : 1 - (k - stops + ease) / stops
-      draw(Math.min(1, Math.max(0, down)) * span)
+      const c = (t / period) % 1
+      const p = c < 0.5 ? c * 2 : 2 - c * 2
+      const offset = Math.round(((1 - Math.cos(p * Math.PI)) / 2) * span)
+      if (offset === last) return // skip the canvas redraw and texture upload while still
+      last = offset
+      draw(offset)
     },
   }
 }
 
-async function kscuPage(sources) {
-  const win = await browserWindow(sources, { cover: true, smooth: true })
-  return { object: win.group, update: win.update, bg: ['#f3efe9', '#d8d0c4'], sway: 0 }
-}
-
-// A capture or photo strip that fills the card and scrolls through it.
 const strip = (name, count, bg) => async () => {
-  const files = Array.from({ length: count }, (_, i) => `/previews/${name}-${i + 1}.jpg`)
-  const win = await browserWindow(files, { cover: true, smooth: true })
-  return { object: win.group, update: win.update, bg, sway: 0 }
+  const win = await scroller(Array.from({ length: count }, (_, i) => `/previews/${name}-${i + 1}.jpg`))
+  return { ...win, bg, sway: 0 }
 }
 
-const kscuSports = () => kscuPage([1, 2, 3, 4, 5].map((n) => `/previews/kscu-sports-${n}.jpg`))
+const kscuSports = strip('kscu-sports', 5, ['#f3efe9', '#d8d0c4'])
 
 // ideaForge: the GEPRC MK4 10" open-source quad, simplified from its STL, in ideaForge black and white.
 async function loadMesh(src) {
@@ -372,11 +221,8 @@ async function ideaforge() {
   }
 }
 
-// HIT 95 FM: the station logo with rings in its purple and orange.
-async function hit95() {
-  const win = await browserWindow([1, 2, 3, 4].map((n) => `/previews/hit95-${n}.jpg`), { cover: true, smooth: true })
-  return { object: win.group, update: win.update, bg: ['#c8282c', '#1a0505'], sway: 0 }
-}
+// HIT 95 FM: the redesigned station site.
+const hit95 = strip('hit95', 4, ['#c8282c', '#1a0505'])
 
 
 // SCU Gaming & Esports: a turning carousel of the club's event posters, on Santa Clara red.
@@ -414,7 +260,6 @@ async function scuEsports() {
 }
 
 const SCENES = {
-  keyboard,
   camera: epoguard,
   'kscu-hub': kscuSports,
   ideaforge,

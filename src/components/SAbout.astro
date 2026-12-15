@@ -54,7 +54,7 @@ const awards = [
 
                 {award.logo && (
                   <span class:list={['s__award__hover', { 's__award__hover--seal': award.seal }]} aria-hidden="true">
-                    <img src={award.logo} alt="" decoding="sync" />
+                    <img src={award.logo} alt="" loading="lazy" decoding="async" />
                   </span>
                 )}
 
@@ -68,7 +68,7 @@ const awards = [
 
                 {award.logo && (
                   <span class:list={['s__award__hover', { 's__award__hover--seal': award.seal }]} aria-hidden="true">
-                    <img src={award.logo} alt="" decoding="sync" />
+                    <img src={award.logo} alt="" loading="lazy" decoding="async" />
                   </span>
                 )}
 
