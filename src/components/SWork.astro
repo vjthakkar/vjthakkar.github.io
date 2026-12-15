@@ -2,19 +2,16 @@
 import AWork from './AWork.astro'
 // Each card shows a rotating 3D preview instead of a video loop.
 const items = [
-  { caption: 'Bombayneko65', preview: 'keyboard' },
-  { caption: 'ePoGuard', preview: 'camera' },
-  { caption: 'KSCU Sports Hub', preview: 'kscu-hub' },
+  { caption: 'Bombayneko65, every switch soldered by hand', preview: 'keyboard' },
+  { caption: 'Building Bombayneko65, case to last solder joint', preview: 'keyboard-build' },
+  { caption: 'ePoGuard, on-camera detection with ePoultry', preview: 'camera' },
+  { caption: 'KSCU Sports Hub, 18 teams kept current hourly', preview: 'kscu-hub' },
   { caption: 'Battery interface, ideaForge', preview: 'ideaforge' },
-  { caption: 'Rebrand and website, HIT 95 FM', preview: 'hit95' },
-  { caption: 'KSCU 103.3 FM', preview: 'kscu' },
-  { caption: 'Condé Nast India', preview: 'conde-nast' },
-  { caption: 'Sony Music India', preview: 'sony-music' },
-  { caption: 'Alcove Designs', preview: 'alcove' },
-  { caption: 'SCU Gaming & Esports', preview: 'scu-esports' },
+  { caption: 'HIT 95 FM website, 8× brand inquiries', preview: 'hit95' },
+  { caption: 'Volti, page turns from a head tilt', preview: 'volti' },
+  { caption: 'Jargonaut, live speech with rare words defined', preview: 'jargonaut' },
+  { caption: 'SCU Gaming & Esports events', preview: 'scu-esports' },
   { caption: 'Drums, pep band and DJ sets', preview: 'drums' },
-  { caption: 'Jargonaut', preview: 'jargonaut' },
-  { caption: 'Volti, a hands-free page turner', preview: 'volti' },
 ]
 
 let projects = items.map((item) => ({ ...item }))

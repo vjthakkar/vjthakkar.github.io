@@ -292,21 +292,6 @@ async function browserWindow(sources, { fullBleed = false, stickyTop = 0, cover 
     const screen = new THREE.Mesh(new THREE.PlaneGeometry(fw, (fw * shotH) / shotW), new THREE.MeshBasicMaterial({ map: tex }))
     group.add(screen)
   }
-  const w = 3.3
-  const h = (w * shotH) / shotW
-  const bar = 0.18
-  if (!fullBleed && !cover) {
-    const frame = new THREE.Mesh(new RoundedBoxGeometry(w + 0.1, h + bar + 0.1, 0.08, 4, 0.05), mat(0x111111, { clearcoat: 0.6 }))
-    frame.position.y = bar / 2
-    const screen = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex }))
-    screen.position.z = 0.041
-    group.add(frame, screen)
-    ;[0xff5f57, 0xfebc2e, 0x28c840].forEach((c, i) => {
-      const dot = new THREE.Mesh(new THREE.CircleGeometry(0.035, 16), new THREE.MeshBasicMaterial({ color: c }))
-      dot.position.set(-w / 2 + 0.1 + i * 0.1, h / 2 + bar / 2, 0.042)
-      group.add(dot)
-    })
-  }
 
   // Scroll down the page, pause at each screen, then return to the top.
   const span = total - shotH
@@ -344,8 +329,7 @@ const strip = (name, count, bg) => async () => {
   return { object: win.group, update: win.update, bg, sway: 0 }
 }
 
-const kscuHome = () => kscuPage(['/previews/kscu-home-1.jpg', '/previews/kscu-home-2.jpg', '/previews/kscu-home-3.jpg'])
-const kscuSports = () => kscuPage(['/previews/kscu-sports-1.jpg', '/previews/kscu-sports-2.jpg', '/previews/kscu-sports-3.jpg'])
+const kscuSports = () => kscuPage([1, 2, 3, 4, 5].map((n) => `/previews/kscu-sports-${n}.jpg`))
 
 // ideaForge: the GEPRC MK4 10" open-source quad, simplified from its STL, in ideaForge black and white.
 async function loadMesh(src) {
@@ -390,15 +374,10 @@ async function ideaforge() {
 
 // HIT 95 FM: the station logo with rings in its purple and orange.
 async function hit95() {
-  const win = await browserWindow(['/previews/hit95-1.jpg', '/previews/hit95-2.jpg', '/previews/hit95-3.jpg', '/previews/hit95-4.jpg'])
-  return { object: win.group, update: win.update, bg: ['#c8282c', '#1a0505'], sway: 0.22 }
+  const win = await browserWindow([1, 2, 3, 4].map((n) => `/previews/hit95-${n}.jpg`), { cover: true, smooth: true })
+  return { object: win.group, update: win.update, bg: ['#c8282c', '#1a0505'], sway: 0 }
 }
 
-// Condé Nast: an editorial fan of black and white covers behind the logo.
-async function condeNast() {
-  const win = await browserWindow(['/previews/conde-1.jpg', '/previews/conde-2.jpg'], { fullBleed: true, stickyTop: 36 })
-  return { object: win.group, update: win.update, bg: ['#ffffff', '#ffffff'], sway: 0 }
-}
 
 // SCU Gaming & Esports: a turning carousel of the club's event posters, on Santa Clara red.
 async function scuEsports() {
@@ -438,16 +417,13 @@ const SCENES = {
   keyboard,
   camera: epoguard,
   'kscu-hub': kscuSports,
-  kscu: kscuHome,
   ideaforge,
   hit95,
-  'conde-nast': condeNast,
-  'sony-music': strip('sony', 4, ['#ffffff', '#e6e2dc']),
-  alcove: strip('alcove', 11, ['#faf6ef', '#e2d6c4']),
   'scu-esports': scuEsports,
   drums: strip('drums', 9, ['#111111', '#000000']),
   jargonaut: strip('jargonaut', 2, ['#111111', '#000000']),
-  volti: strip('volti', 3, ['#0b0f14', '#000000']),
+  volti: strip('volti', 5, ['#0b0f14', '#000000']),
+  'keyboard-build': strip('kbbuild', 13, ['#f4f1ea', '#d9d2c6']),
 }
 
 // ---------- loop
