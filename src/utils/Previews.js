@@ -421,9 +421,9 @@ const SCENES = {
   hit95,
   'scu-esports': scuEsports,
   drums: strip('drums', 9, ['#111111', '#000000']),
-  jargonaut: strip('jargonaut', 2, ['#111111', '#000000']),
+  jargonaut: strip('jargonaut', 6, ['#000000', '#000000']),
   volti: strip('volti', 5, ['#0b0f14', '#000000']),
-  'keyboard-build': strip('kbbuild', 13, ['#f4f1ea', '#d9d2c6']),
+  'keyboard-build': strip('kbbuild', 10, ['#f4f1ea', '#d9d2c6']),
 }
 
 // ---------- loop
